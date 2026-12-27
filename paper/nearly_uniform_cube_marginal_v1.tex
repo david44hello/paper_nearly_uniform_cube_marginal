@@ -1,0 +1,1761 @@
+
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={A Nearly Uniform Cube Projection Carries the Sharp Slicing Bound from the Sections to the Whole Symmetric Convex Body},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\Ent}{Ent}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[Nearly uniform cube projections]{A Nearly Uniform Cube Projection Carries the Sharp Slicing Bound from the Sections to the Whole Symmetric Convex Body}
+\author{Dave Goel}
+\subjclass[2020]{Primary 60E15; Secondary 52A23, 52A40, 94A17}
+\keywords{log-concave measures, differential entropy, conditional covariance, linear regression, slicing problem, isotropic constant, cube, optimal transport, stability, total variation distance}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25675795}{December 27, 2026, 05:00 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/PWRFP.PZNXV}{mathpreprints.org/PWRFP.PZNXV}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+The entropy form of the sharp slicing conjecture for symmetric convex bodies states that the gap $G(Z)=2h(Z)-n\log12-\log\det\operatorname{Cov}(Z)$ is never negative when the random vector $Z$ in $\mathbb R^n$ has an even log-concave density, where $h$ is the differential entropy. The gap is zero for the uniform law on a cube. We split $Z=(X,Y)$ and compare its gap with the gap of $X$ plus the average gap of the conditional laws of $Y$ given $X$. The difference between this sum and $G(Z)$ is a nonnegative loss. It equals the log determinant of the covariance left after linear regression of $Y$ on $X$ minus the mean log determinant of the conditional covariance of $Y$ given $X$.
+Suppose that $X$ is supported on a cube, with density $\rho$ relative to the uniform probability there, and let $\epsilon$ be the uniform mean of $\log\rho$ minus its infimum over the interior of the cube. We prove that for $0<\epsilon\le\epsilon_*$ the loss is at most $C\epsilon\log^4(2/\epsilon)\,G(X)$, where the constants $\epsilon_*>0$ and $C$ do not depend on the dimensions of $X$ and $Y$. The order of this bound is best possible already for densities in the plane. It follows that the gap of $Z$ is at least the average conditional gap, and strictly larger unless $X$ is uniform and $Y-LX$ is independent of $X$ for some linear map $L$. The conditional laws need not be symmetric, and their gaps may be negative.
+For uniform laws on centrally symmetric convex bodies with such a projection we also obtain linear stability, when the sections are products of planar convex bodies and ellipsoids in fixed complementary subspaces. The gap minus that of the corresponding product $P$ of a cube and Euclidean balls is then at least an absolute constant times the total variation distance to the uniform laws on linear images of $P$. The planar factors need not be centrally symmetric. The conjecture remains open in general.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/PWRFP.PZNXV}{mathpreprints.org/PWRFP.PZNXV} and \href{https://github.com/david44hello/paper_nearly_uniform_cube_marginal/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-27, 05:00 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25675795}{doi:10.5281/zenodo.25675795} (latest \href{https://doi.org/10.5281/zenodo.25675794}{25675794}) \textperiodcentered{} \href{https://github.com/david44hello/paper_nearly_uniform_cube_marginal/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+
+For a random vector $Z$ in $\R^n$ with density $f$, finite differential entropy $h(Z)=-\int f\log f$ and finite covariance matrix we define the gap
+\[
+ G(Z)=2h(Z)-n\log12-\log\det\Cov Z,
+\]
+with natural logarithms. We write $h(\mu)$ and $G(\mu)$ for the entropy and the gap of a random vector with law $\mu$. For a convex body $K$, that is, a compact convex set with nonempty interior, let $U_K$ be the uniform law on $K$ and $G(K)=G(U_K)$. The gap is invariant under invertible affine maps and additive for independent vectors, and it is zero for the cube.
+
+The sharp slicing conjecture for symmetric bodies states that $G(K)\ge0$ for every convex body $K=-K$. In terms of the volume $|K|$ and the isotropic constant $L_K=(\det\Cov(U_K)/|K|^2)^{1/(2n)}$ we have $G(K)=-2n\log(\sqrt{12}\,L_K)$, so the conjecture says that no such body has a larger isotropic constant than the cube. Its entropy form states that $G(Z)\ge0$ for every random vector $Z$ with an even log-concave density, see Fradelizi and Mar\'in Sola \cite[Conjectures~1 and~4(ii)]{FMS}. The uniform laws on centered parallelepipeds are expected to be the only zero cases.
+
+\paragraph{The question.}
+Let $(X,Y)$ have an even log-concave density on $\R^d\times\R^k$, and let $\mu_x$ be the conditional law of $Y$ given $X=x$. We write $\E_\rho$ for the expectation under the law of $X$, whose density will be called $\rho$. The entropies add up, $h(X,Y)=h(X)+\E_\rho h(\mu_X)$. For the covariances the block determinant formula gives $\det\Cov(X,Y)=\det\Cov X\cdot\det S$, where
+\[
+ S=\Cov(Y-LX),\qquad L=\Cov(Y,X)(\Cov X)^{-1},
+\]
+is the covariance left after linear regression of $Y$ on $X$. Hence
+\[
+ G(X)+\E_\rho G(\mu_X)-G(X,Y)=\log\det S-\E_\rho\log\det\Cov(\mu_X).
+\]
+We call this quantity the loss. It is nonnegative, because $S\succeq\E_\rho\Cov(\mu_X)$ and the log determinant is increasing and concave. If the loss is at most $G(X)$, then the gap of the pair is at least the average gap of the conditional laws. We prove an upper bound for the loss when $X$ is nearly uniform on a cube. It has the best possible order, and it is much smaller than $G(X)$.
+
+\paragraph{The main result.}
+Let $Q=[-1,1]^d$ and write $\E$ for expectation under the uniform probability on $Q$. We assume that $X$ is supported on $Q$ and let $\rho$ be its density relative to this probability. By Pr\'ekopa's theorem $\rho$ is log-concave. We assume that it is positive in the interior of $Q$ and that $\E\log\rho$ is finite. We use the representative that is continuous in the interior and take all infima of densities over the interior. Put
+\[
+ u=\log\rho-\E\log\rho,\quad \epsilon=-\inf_{\operatorname{int}Q}u,
+ \quad D(x)=3|x|^2-d,\quad \Delta=-\E[D u].
+\]
+Thus $\epsilon\ge0$ is the uniform mean of $\log\rho$ minus its infimum, and $\epsilon=0$ only when $X$ is uniform. By Jensen's inequality $\epsilon\le-\log\inf\rho$, so a lower bound for $\rho$ close to one makes $\epsilon$ small. We use $\Lambda(\epsilon)=\epsilon\log^4(2/\epsilon)$ for $0<\epsilon<1$ and $\Lambda(0)=0$.
+
+\begin{theorem}\label{th:lift}
+Let $d,k\ge1$, let $(X,Y)$ have an even log-concave density on $\R^d\times\R^k$, and let $X$ satisfy the assumptions above. There are absolute constants $0<\epsilon_*<1$ and $C>0$ such that, if $\epsilon\le\epsilon_*$, then
+\begin{align}
+ 0&\le G(X)+\E_\rho G(\mu_X)-G(X,Y)
+       \le C\Lambda(\epsilon)\Delta,\label{eq:liftloss}\\
+ G(X,Y)&\ge\E_\rho G(\mu_X)+\tfrac12\Delta .\label{eq:lifttransfer}
+\end{align}
+The loss in \eqref{eq:liftloss} vanishes precisely when the conditional mean of $Y$ is linear in $X$ and the conditional covariance is constant almost surely. The number $\Delta$ is nonnegative, and it vanishes precisely when $X$ is uniform on $Q$ and $Y-LX$ is independent of $X$ for some linear map $L$.
+\end{theorem}
+
+By Lemma~\ref{lem:base} we have $\Delta\le2\epsilon$ and $\Delta\le2G(X)$ for small $\epsilon$. So the loss is at most an absolute constant times $\Lambda(\epsilon)G(X)$, and the gap of $(X,Y)$ is at least the average conditional gap, with equality exactly in the last case of the theorem. We put no symmetry assumption on a single conditional law, and we make no assertion about the sign of the average conditional gap. If this average is nonnegative, then $G(X,Y)\ge0$, as the conjecture predicts. An invertible linear map on the base allows any centered parallelepiped in place of $Q$, with $D$ and $\Delta$ computed in the coordinates of the cube.
+
+The factor $\Lambda(\epsilon)$ in the upper bound \eqref{eq:liftloss} has the optimal order already for $d=k=1$. For the planar density proportional to $e^{-|y|}$ on the set $|x|\le1$, $|y|\le R-|x|$ we have $\epsilon\to0$ and $G(X)\sim\Delta$ as $R\to\infty$, and the loss is at least a positive absolute multiple of $\Lambda(\epsilon)\Delta$ (Section~\ref{sec:sharpness}).
+
+\paragraph{Convex bodies.}
+We first prove the theorem for uniform laws on convex bodies, also with a weight that depends only on $x$. The density $\rho(x)$ is then proportional to $e^{-V(x)}|K_x|$ in the following statement.
+
+\begin{theorem}\label{th:transfer}
+Let $d,k\ge1$. Let $K=-K\subset\R^d\times\R^k$ be a convex body with
+projection $Q$ to $\R^d$ and sections $K_x=\{y:(x,y)\in K\}$. Let $Z=(X,Y)$ have
+density proportional to $e^{-V(x)}$ on $K$ for an even bounded convex function $V$ on
+the interior of $Q$, for example $V=0$, and define $\rho$, $\epsilon$ and $\Delta$ as above.
+There are absolute constants $0<\epsilon_*<1$ and $C>0$ such that, if $\epsilon\le\epsilon_*$, then
+\begin{align}
+ 0&\le G(X)+\E_\rho G(K_X)-G(Z)\le C\Lambda(\epsilon)\Delta,\label{eq:loss}\\
+ G(Z)&\ge \E_\rho G(K_X)+\tfrac12\Delta .\label{eq:transfer}
+\end{align}
+The loss in \eqref{eq:loss} equals
+\[
+ \log\det\Cov(Y-LX)-\E_\rho\log\det\Cov(Y\mid X),\qquad
+ L=\Cov(Y,X)(\Cov X)^{-1}.
+\]
+It vanishes precisely when the conditional mean is linear and the conditional covariance is constant almost surely. The number $\Delta$ is nonnegative, and it vanishes precisely when $V$ is constant and $K$
+is a product after a linear shear $y\mapsto y-Lx$.
+\end{theorem}
+
+For example, an interval has gap zero. So a convex body $K=-K$ in $\R^{d+1}$ with projection $Q$ satisfies the sharp slicing inequality as soon as $\rho\ge e^{-\epsilon_*}$, in any base dimension $d$. The hypothesis excludes a density $\rho$ that tends to zero at the boundary of the cube. It permits chords that are arbitrarily long relative to their mean. For instance take the uniform law on $|y|\le 1+\eta[(d+1)(1-\|x\|_\infty)-1]$, $x\in Q$, with $0<\eta\le1-e^{-\epsilon_*}$. The half-width has mean one, since $\Pr(\|x\|_\infty\le s)=s^d$ under the uniform probability for $0\le s\le1$. Thus $\inf\rho=1-\eta$, while the largest half-width $1+d\eta$ is unbounded as $d$ grows.
+
+\paragraph{Stability.}
+For products of planar bodies and ellipsoids the excess of the gap controls the shape of the whole body. Let $B_l$ be the Euclidean unit ball in $\R^l$, and let $\TV$ be the total variation distance, that is, half the integral of the absolute difference of densities.
+
+\begin{theorem}\label{th:skew}
+Let $K$, $Z$ and $\epsilon$ be as in Theorem~\ref{th:transfer}. Suppose that in one fixed direct sum decomposition of $\R^k$ for every $x$ in the interior of $Q$ the section is a product
+\[
+ K_x=\prod_{i=1}^N K_{i,x}\times\prod_{j=1}^m E_{j,x},
+\]
+where the $K_{i,x}$ are planar convex bodies and the $E_{j,x}$ are ellipsoids of dimensions $l_j\ge1$, all with nonempty interior in their summands. One of the two lists may be empty. Put $\mathcal P=Q\times[-1,1]^{2N}\times\prod_{j=1}^m B_{l_j}$. There are absolute constants $\epsilon_*,c>0$ such that, if $\epsilon\le\epsilon_*$, then
+\begin{equation}\label{eq:skewTV}
+ G(Z)-\sum_{j=1}^mG(B_{l_j})
+ \ge c\inf_T\TV(Z,U_{T\mathcal P}),
+\end{equation}
+where $T$ ranges over the invertible linear maps. The left side vanishes precisely when, after a linear shear $y\mapsto y-Lx$, the law of $Z$ is uniform on the product of $Q$, $N$ centered parallelograms and $m$ centered ellipsoids of the dimensions $l_j$ in the given summands.
+\end{theorem}
+
+The sum in \eqref{eq:skewTV} is the gap of $\mathcal P$, and we call the left side the excess. The planar sections need not be centrally symmetric, and their gaps may be negative. For a triangle the gap is $\log(3/4)$. Theorem~\ref{th:balls} treats products of ellipsoids alone. Theorem~\ref{th:alignment} allows factors of any bounded dimension, when each factor is centrally symmetric about its centroid and satisfies a stability estimate of its own. The constants then depend on the bound for the dimensions and on the constant in that estimate.
+
+\paragraph{Method.}
+The proof of Theorem~\ref{th:transfer} separates the motion of the conditional mean and covariance from the geometry inside each section. The loss is small when the conditional mean is close to a linear map and the conditional covariance is close to a constant matrix. A midpoint test on random chords of the cube, with constants that do not depend on the dimension, reduces both to second differences along one chord (Lemma~\ref{lem:kernel}). We bound these second differences by transport between the sections over the chord (Lemma~\ref{lem:path}). The covariance matrices of different sections need not commute, and we compare their matrix logarithms. Theorem~\ref{th:lift} follows by adding cube coordinates to the density. They change the loss by a term of fixed sign and can be removed before any limit is taken.
+
+\paragraph{What was known, and what this paper adds.}
+If $X$ is exactly uniform on $Q$, then $Y-LX$ is independent of $X$ for some linear map $L$. This follows from \cite[Theorem~1.2]{Stability} after regression and whitening, and Section~\ref{sec:lift} contains a direct proof. Here we treat marginals that are only nearly uniform.
+
+Several tools come from earlier work. The constants do not depend on the dimension because of a recent theorem of Song and Zhang \cite[Theorem~6.1]{SZ}, which bounds the Poincar\'e constant of every isotropic log-concave law by an absolute constant. We use and adapt the estimates on the cube of \cite[Sections~2--4]{Local}, and we adapt the centered transport calculation of \cite[Section~4]{Stability}. The construction that leads from bodies to densities is due to Fradelizi and Mar\'in Sola \cite[Lemma~5.1 and the proof of Proposition~5.1(i)]{FMS}. New are the midpoint test on the cube, in which two points are resampled with a fixed sum, the comparison of the logarithms of the conditional covariances, the fixed sign of the contribution of the added coordinates, the bound for the loss with its optimal order, and the treatment of planar sections without symmetry.
+
+The companion paper \cite{Fibers} proves the sharp slicing inequality for bodies whose sections over a line are parallelepipeds or ellipsoids, under geometric restrictions on the sections and their centers. It does not ask that the projected density be nearly uniform. Here this density has to be nearly uniform, but the base can have any dimension, and in Theorems~\ref{th:lift} and~\ref{th:transfer} the conditional laws and the motion of their centers are not restricted further. Both papers compare ellipsoidal sections with a ball, see \cite[Proposition~4.4]{Fibers}. The only result of \cite{Fibers} needed in the proofs is Lemma~5.2 on symmetric planar bodies. It enters the proof of Theorem~\ref{th:skew} and an example after Theorem~\ref{th:alignment}.
+
+The local result of \cite{Local} assumes that the whole body is close to a cube, and \cite{Stability} bounds the absolute difference between the entropies per dimension of an isotropic law and of the cube. Here a condition on one projection suffices for a one-sided comparison. In \cite{Goel} we proved that the conjecture and its entropy form are equivalent, when each is stated in all dimensions and together with its equality cases. We do not use this result. The conjecture remains open in general. Our results need a projection that is nearly uniform on a cube, and the average conditional gap stays on the right side of \eqref{eq:lifttransfer}.
+
+\paragraph{Conventions.}
+All gaps below have finite defining integrals. Densities are specified almost everywhere, with boundary values immaterial. The constants $C,c$ in estimates may vary from
+line to line and are absolute unless dependence is indicated.
+We write $\lesssim$ for an inequality up to such a constant.
+
+\section{Estimates for the cubical marginal}\label{sec:base}
+
+Set $W=\operatorname{diag}(1-x_j^2)$. We use the following form of
+the linear face estimate of \cite[Lemma~3.1, (3.3)]{Local}.
+All norms on arrays in this section are Euclidean.
+
+\begin{lemma}\label{lem:signed}
+Let $F$ have values in a finite-dimensional Euclidean space and be locally
+Lipschitz on a neighborhood of $Q$. Suppose $w$ is concave and $a$ is
+continuous nonnegative there, with
+$|F''|\le a(-w'')$ along each line in the sense of measures.
+Write $Z_w=\tr(-W\nabla^2 w W)$ using normalized Lebesgue measure
+for the absolutely continuous part and the same normalization for
+the singular part. There is a linear map $L$ with
+\[
+ \E|F-\E F-Lx|\lesssim \E[a Z_w].
+\]
+Here integration of a measure includes its full mass on the closed cube.
+If $F$ is even then $L=0$ is allowed.
+\end{lemma}
+\begin{proof}
+For a smooth scalar $g$, the proof of (3.3) of \cite{Local} gives
+\[
+ \E|W(\nabla g-\beta)|+\E|g-\E g-\beta\cdot x|
+ \lesssim \E\|W\nabla^2g W\|_{\rm F},\qquad
+ \beta_j=\tfrac{15}8\E[(1-x_j^2)^2\partial_jg].
+\]
+Indeed in the linear part of that proof, retain the Frobenius norm
+of the weighted Hessian $H$ wherever it was bounded by its trace.
+In the notation there the modified matrix $S$ satisfies
+$\|S\|_{\rm F}\le\gamma^{-1}\|H\|_{\rm F}$. The derivative of the
+regularized length, the sum over rows in (3.6), and the column estimate
+before (3.7) then use only Cauchy--Schwarz and the sign of the derivative
+of the cutoff weight. In particular the quantities $B_i$ there satisfy $\sum_iB_i\le3\gamma^{-1}\|H\|_{\rm F}$. The same absorption proves the displayed
+inequality with no sign requirement on the Hessian.
+
+Apply this to the inner product of $F$ with a standard Gaussian vector.
+The slopes are linear in the test. A scalar Gaussian has mean absolute
+value proportional to its standard deviation, and for an array the
+mean norm is bounded by its root mean square. Thus the second estimate
+holds with the full Euclidean norm of the weighted vector Hessian.
+Convolve $F$ with a nonnegative smooth approximate identity $\phi$.
+For every unit vector $e$ in the target space the Hessian of $e\cdot(F*\phi)$ lies between $-A$ and $A$,
+where $A=(a(-\nabla^2w))*\phi$, by integrating on parallel lines.
+Each mixed entry of the vector Hessian therefore has norm at most
+$\sqrt{A_{ii}A_{jj}}$, by duality and the two matrix inequalities.
+Its full norm after the weights is at most $\tr(WAW)$.
+Pass to the limit. The slopes converge by local Lipschitz regularity,
+and the upper limit of the positive weighted measure on the closed
+cube is bounded by the mass there. Parity gives the even case.
+\end{proof}
+
+For concave $w$ put $\Delta_w=-\E[D w]$. For smooth functions
+$\E Z_w=4\Delta_w$ by integrating twice. For functions defined on
+a larger cube the formula holds also as measures, by integration on
+coordinate lines with the squared weights vanishing to order two.
+In particular there is no boundary contribution from faces perpendicular
+to the differentiation direction. One can always take restrictions
+to concentric cubes with boundary of zero Hessian measure. Only
+countably many radii in a compact interior interval can fail this.
+
+\begin{lemma}\label{lem:base}
+For even concave $u$ with $\E u=0$, $u\ge-\epsilon$ and $0\le\epsilon$
+sufficiently small, let $X$ have relative density $\rho=e^u/\E e^u$. Then
+\[
+ 0\le\Delta\le2\epsilon,\qquad \E |u|\lesssim\Delta,\qquad
+ G(X)\ge(1-C\epsilon)\Delta,\qquad \E|\rho-1|\lesssim\Delta .
+\]
+For fixed $a>0,j\ge1$ and sufficiently small $\epsilon$ depending on them,\[
+\E e^{a u_+}\lesssim_a 1,\qquad \E[u_+^j e^{a u_+}]\lesssim_{a,j}\Delta^j .
+\]
+\end{lemma}
+\begin{proof}
+First work with smooth data. Testing the supporting affine majorant
+of $t=u+\epsilon$ at
+$x_j-(1-x_j^2)\operatorname{sgn}(\partial_j u)/2$ in all coordinates
+at once gives $|W\nabla u|_1\le2t$, as for \cite[(2.3)]{Local}.
+Thus $\Delta=-\E[x\cdot W\nabla u]\le2\epsilon$. Nonnegativity
+follows by the second derivative identity. The linear estimate
+\cite[(3.3)]{Local} applied to $-u$, with zero slopes by evenness,
+gives $\E|u|+\E|W\nabla u|\lesssim\Delta$.
+
+For any concave scalar $f$ of mean zero,
+$\|f_+\|_p\lesssim p\E|f|$ for $p\ge1$.
+Indeed the survival function is log-concave by Brunn--Minkowski on
+superlevel sets. For $b=\E|f|>0$ the survival at $-4b,4b$ is at least
+$3/4$ and at most $1/4$, respectively. Beyond $4b$ the survival thus
+decreases at least geometrically in steps of $8b$.
+The desired exponential moments follow by the exponential series
+and $j!\ge(j/e)^j$ for integer $j$, or by tail integration.
+
+Consequently
+\[
+ \E e^u(u^2+|W\nabla u|^2)\lesssim\epsilon\Delta .
+\]
+On $u\le\epsilon$ use the first moments and the pointwise bounds,
+and elsewhere use $t\le2u_+$. Thus $\E e^u=1+O(\epsilon\Delta)$,
+$\E_\rho u=O(\epsilon\Delta)$ and $\E|\rho-1|\lesssim\Delta$.
+Two integrations by parts as in \cite[(3.1) and Section~4]{Local} give
+\[
+ -\E[D e^u]=\tfrac14\E[e^u(Z_u-|W\nabla u|^2)]
+ \ge (1-C\epsilon)\Delta .
+\]
+Now $G(X)=2\log\E e^u-2\E_\rho u-\log\det(3\Cov X)$.
+The last log determinant is at most $\E_\rho D$ by symmetry and
+$\log s\le s-1$. This proves the result. For general $u$ restrict
+to smaller cubes, mollify with an even kernel, recenter the means
+and pass to the limit. These changes lower the bound $u\ge-\epsilon$ by at most a quantity
+that tends to zero, and $u$ is bounded since it
+is even with a lower bound.
+\end{proof}
+
+\section{A local midpoint test on the cube}\label{sec:kernel}
+
+We construct pairs whose coordinates can move simultaneously while the chord can still be extended inside the cube. In this section $X,Y$ are auxiliary uniform points. They play no role as the coordinates of the original random vector.
+
+\begin{lemma}\label{lem:kernel}
+Use the interior $(-1,1)^d$ of $Q$ with uniform probability $\E$. There is a joint law of $X,Y,U,V$ each uniform on $Q$, with $(X,Y)$ and $(U,V)$ identically distributed, having $X+Y=U+V$ and the following properties. Put $o=(X+Y)/2$. Its density relative to uniform measure is bounded for each $d$. All other constants below are absolute. Almost surely $X+s(Y-X)\in(-1,1)^d$ for $-2\le s\le2$. There is an absolute $p_0>2$ such that for every function $f$ into a finite-dimensional Hilbert space, writing $\Pi$ for the ordinary $L^2$ projection onto affine functions,
+\[
+ \|f-\Pi f\|_p\le C\|f(X)+f(Y)-2f(o)\|_p,\qquad 2\le p\le p_0.            \tag{M1}
+\]
+Here $f\in L^p$ and the norm on the right is with respect to the specified coupling. For a concave $u$ of uniform mean zero with $u\ge-\epsilon$, put $t=u+\epsilon$, $\Delta=-\E[(3|x|^2-d)u]$ and $\gamma=u(o)-(u(X)+u(Y))/2$. Then
+\[
+ 0\le \E\gamma\le 2\Delta,\qquad
+ 0\le t(X+s(Y-X))\le 2t(X)\qquad(-1\le s\le2).                            \tag{M2}
+\]
+These facts use no symmetry of $f$ or $u$. For even $f$ the projection is its mean. For odd $f$ it is a linear function. The transition from $X$ to $Y$ also satisfies a Poincar\'e inequality with absolute constant, bounding the variance of $f$ by $C\E|f(X)-f(Y)|^2$.
+
+\end{lemma}
+\begin{proof}
+In dimension one set $\lambda=31/32$, $b_j=1-\lambda^j$ for $j\ge0$. Use the intervals $I_j=[b_j,b_{j+2}]$, their negatives and $I_*=[-b_1,b_1]$. Almost every point belongs to exactly two intervals. Starting at uniform $X$, hold with probability $1/2$, in which case $X=Y=U=V$. Otherwise choose one of the two intervals containing $X$ uniformly, and take $Y$ uniform on it. Given the interval and the sum of $X$ and $Y$, take an independent pair $U$,$V$ with the same conditional law. This last operation resamples a uniform point along the segment in the interval square cut out by the sum. Given the chosen interval before the sum is specified, $X$ and $Y$ are independent uniforms there. The weight of any one interval is its length divided by eight. Endpoints are null.
+
+Perform these steps independently in all $d$ coordinates. In particular the two pairs are conditionally independent copies given the interval labels, held values and sums. For every coordinate,
+\[
+ |Y_j-X_j|\le(\lambda^{-2}-1)(1-|X_j|)<(1-|X_j|)/8 ,
+\]
+using the endpoint ratio on each outer interval and the diameter of the central one. The entire chord for $-2\le s\le2$ therefore remains in the open cube. Nonnegativity and concavity of $t$ give the pointwise upper bound by comparing $X$ with a point in the opposite direction at the same distance.
+
+For the mean estimate, the symmetric one-dimensional midpoint law dominates half the uniform law by holding. Its increasing quantile transport $T$ from uniform is odd and satisfies $T(x)\ge 2x-1$ for $x\ge0$, by comparing upper tails. Thus $(x-T(x))_+\le\min(x,1-x)\le2x(1-x^2)$. Apply the coordinate transports to an independent uniform vector. Concavity gives
+\[
+ \E\gamma\le\sum_j \E[\partial_j u(x)(T(x_j)-x_j)]\le
+ -2\sum_j \E[\partial_j u(x)x_j(1-x_j^2)]=2\Delta .
+\]
+Indeed pair opposite signs at fixed other coordinates. The derivative at the positive argument is no greater than at the negative one. Integrate by parts for the last identity. One may restrict $u$ to slightly smaller homothetic cubes, rescale and pass to the limit by bounded convergence. Here $t$ is bounded by $2t(0)$ by reflection and nonnegativity. This proves (M2).
+
+\par\medskip\noindent\textit{A scalar interval estimate.}
+
+Write $T$ and $S$ in the remainder of the proof for the one-coordinate conditional expectation operators from $X$ to $Y$ and from $X$ to $U$. They are self-adjoint positive contractions by the conditional independence just described. The operator $I+T-2S$ has quadratic form
+\[
+ \tfrac14 \E|f(X)+f(Y)-f(U)-f(V)|^2 .                                    \tag{M3}
+\]
+It is zero on affine functions. On a single nonholding interval, using uniform probability on the interval, this form is at least $2/3$ times the mean squared distance to affine functions there. Indeed rescale to $[0,1]$. The one-interval operator $Kf(x)=\E[f(U)\mid X=x]$ satisfies
+\[
+ (Kf)'(x)=\operatorname{avg}_{[x,1]} f-\operatorname{avg}_{[0,x]}f .
+\]
+This follows by integrating conditional on the sum from $x$ to $x+1$. For $f(x)=x^j$, $j\ge1$, this derivative is $(1+x+\cdots+x^{j-1})/(j+1)$. Thus by self-adjointness the orthogonal polynomials of positive degree $j$ have eigenvalues $1/(j(j+1))$, and the constants eigenvalue one. Use polynomial density. Here the operator from $X$ to $Y$ is averaging, which proves the assertion. 
+
+\par\medskip\noindent\textit{Joining the intervals.}
+
+For either constants or affine functions, let $L_J$ be the least squares fit on each of the intervals $J$ and $e_J^2=\int_J |f-L_J|^2$ in Lebesgue measure. We have
+\[
+ \int_{-1}^1 |f-L_{I_*}|^2\le C\sum_J e_J^2 .                           \tag{M4}
+\]
+For the positive chain write $J_{-1}=I_*$, $J_j=I_j$ for $j\ge0$. On $J_{j-1}\cap J_j=[b_j,b_{j+1}]$ the difference of the two fits has integral squared norm at most $2(e_{J_j}^2+e_{J_{j-1}}^2)$. By rescaling this overlap, its supremum norm on $[b_j,1]$ is at most $C\lambda^{-j/2}(e_{J_j}+e_{J_{j-1}})$, since the latter interval is only 32 times the overlap length. The estimate for affine functions is immediate by bounding their constant and linear coefficients in the orthogonal basis $1,x-1/2$ on $[0,1]$. Sum the telescoping differences on $J_m$ and multiply by $|J_m|^{1/2}$ to bound the error norm there by
+\[
+ e_{J_m}+C\sum_{j=0}^m \lambda^{(m-j)/2}(e_{J_j}+e_{J_{j-1}}).
+\]
+Squaring and summing costs only an absolute factor by summability of the geometric kernel. Reflect for the other chain. This proves (M4). It gives a gap $\kappa>0$ for $I-T$ off constants, by the single-interval conditional variances. It also gives a gap $\kappa'>0$ for (M3) off affine functions, since each nonholding interval has weight $|J|/8$.
+
+\par\medskip\noindent\textit{The product and the inverse.}
+
+On the full cube put
+\[
+ A=I+T^{\otimes d}-2S^{\otimes d}.
+\]
+Formula (M3) holds for $A$ by conditioning, so $0\preceq A\preceq2I$. We claim an absolute spectral gap off affine functions. Decompose the product $L^2$ space by choosing constants or their orthogonal complement on each coordinate. These subspaces are invariant. The gap for $I-T^{\otimes d}$ off constants follows at once from the one-dimensional gap and positivity of $T$. For one nonconstant coordinate the interval estimate applies. For $m\ge2$ nonconstant coordinates use $0\preceq S\preceq(I+T)/2$ from (M3) and tensor order. The resulting lower bound on the subspace has spectrum contained in the set of the numbers
+\[
+ 1+\prod_{j=1}^m t_j-2\prod_{j=1}^m\frac{1+t_j}2,\qquad 0\le t_j\le1-\kappa.
+\]
+Each partial derivative is nonpositive. Set all but two arguments to one to get a lower bound $(1-t_1)(1-t_2)/2\ge\kappa^2/2$. This proves the claim, also for Hilbert-valued functions componentwise.
+
+For $\Pi$ as in (M1), $B=I-A/2-\Pi$ therefore has $L^2$ norm at most $1-c$ for an absolute $c>0$. Its $L^4$ norm is bounded absolutely. The Markov operators are contractions there, and for an affine function $g$ its fourth moment is at most a constant times its second moment squared by independence, centering and the bounded fourth moment ratio of a scalar uniform. For vector outputs sum the component fourth moments with Cauchy on pairs. Hence $\|\Pi f\|_4\le C\|\Pi f\|_2\le C\|f\|_4$. Interpolate the two bounds for $B$ to obtain $\|B\|_{p\to p}\le1-c/2$ on $[2,p_0]$ for some absolute $p_0>2$. Equivalently use complex interpolation for the finite Hilbert target with the same two endpoint bounds on its complexification. Since $(I-B)(f-\Pi f)=Af/2$, the geometric series and conditional Jensen give
+\[
+ \|f-\Pi f\|_p\le C\|Af\|_p
+ \le C\|f(X)+f(Y)-f(U)-f(V)\|_p .
+\]
+The common midpoint and identical pair laws give (M1). On each nonholding interval the midpoint density is at most twice the interval density. Including the holds, the relative density is at most two in one coordinate and $2^d$ in $d$ coordinates. This ensures integrability in (M1).
+\end{proof}
+
+\subsection*{The useful weighting}
+
+In the even case Lemma~\ref{lem:base} gives $\Delta\le2\epsilon$ and $\|u_+\|_j\le Cj\Delta$ for $j\ge1$. For $a\ge1,b\ge0$, (M2) gives
+\[
+ \E[\gamma^a t(X)^b]\lesssim_{a,b} \epsilon^{a+b-1}\Delta .
+\]
+On $u(X)\le\epsilon$ use $\gamma\le2t(X)$ and its first moment. Otherwise use $t(X)\le2u_+(X)$ and its moment bound. This uses the cost of the original chord. No comparable mean bound for the extended chord is required. The same estimate works if multiplied by $e^{C t(X)}$ for fixed $C$ and sufficiently small $\epsilon$, by the series argument in Lemma~\ref{lem:base}.
+
+\section{Transport and moments along a line of sections}\label{sec:path}
+
+Let $K_s\subset\R^k$ be convex bodies for $s$ in an open interval,
+with
+\[
+ (1-\theta)K_l+\theta K_r\subseteq K_{(1-\theta)l+\theta r}
+ \qquad(0\le\theta\le1).
+\]
+Write $\mu_s$ for the uniform law on $K_s$, $m_s$ for its mean,
+$C_s$ for its covariance, $\bar\mu_s$ for its translate to mean zero
+and $\ell(s)=\log |K_s|$. The function $\ell$ is concave by
+Brunn--Minkowski. Write $g$ for the density of the absolutely continuous
+part of the measure $-\ell''$. We use quadratic Wasserstein distance
+$W_2$, whose square is the least expected squared Euclidean distance
+over couplings. In this section expectations refer to the laws under
+discussion. All constants below are absolute.
+
+\begin{lemma}\label{lem:path}
+For a compact subinterval $[a,b]$ put
+\[
+ R=\max_{a\le s\le b}\|C_s\|_{\rm op},\qquad
+ D_*=\left(\int_a^b\sqrt{g(s)}\,ds\right)^2,\qquad
+ o=(a+b)/2,\qquad
+ \gamma=\ell(o)-\tfrac12(\ell(a)+\ell(b)).
+\]
+Then
+\begin{align}
+ W_2^2(\bar\mu_a,\bar\mu_b)&\lesssim R D_* ,\label{eq:pathcost}\\
+ \|C_s^{-1/2} C'_s C_s^{-1/2}\|_F^2&\lesssim g(s)
+             \quad\text{for almost every }s .\label{eq:pathspeed}
+\end{align}
+An optimal quadratic coupling $(A,B)$ of $\mu_a,\mu_b$ satisfies
+\begin{equation}\label{eq:pathdensity}
+ \mathcal L((A+B)/2)\le e^\gamma\mu_o .
+\end{equation}
+For $0\le\gamma\le1/2$ we have
+\begin{align}
+ |m_a+m_b-2m_o|&\lesssim \sqrt R\,\gamma\log(2/\gamma),\label{eq:pathmean}\\
+ \|C_a+C_b-2C_o\|_F&\lesssim R\big(D_*+\gamma\log^2(2/\gamma)\big).
+ \label{eq:pathcov}
+\end{align}
+The logarithmic products are zero at zero.
+\end{lemma}
+
+We adapt the centered transport argument of Goel
+\cite[Section~4, especially (4.1)--(4.6) and Lemma~4.1]{Stability}.
+We give the details since the present estimate uses the local covariance
+bound $R$, arbitrary sections, and the absolutely continuous curvature
+of a possibly nonsmooth profile. The dimension-independent input is
+Song and Zhang \cite[Theorem~6.1]{SZ}. By applying their
+Poincar\'e inequality after whitening, a log-concave probability $\nu$
+of positive definite covariance $C$ satisfies
+\begin{equation}\label{eq:pathpoincare}
+ \Var_\nu f\lesssim\|C\|_{\rm op}\int|\nabla f|^2\,d\nu .
+\end{equation}
+
+\subsection*{Centered speed for smooth densities}
+
+First use sections with densities proportional to $e^{-V(s,y)}$ in
+$y\in\R^k$, with $V$ smooth and $\alpha I\preceq\nabla^2 V\preceq\beta I$
+for some $0<\alpha\le\beta<\infty$. Use the same notation with $\ell$
+the logarithm of the integral in $y$. Fix $s$ and use $\E_s$ under
+$\mu_s$. Let
+\[
+ \mathcal G=-\Delta_y+\nabla_y V\cdot\nabla_y,\qquad
+ f=V_s-\E_s V_s .
+\]
+Here subscripts on $V$ denote derivatives. For every smooth compactly
+supported scalar function $q$ of $y$,
+\begin{equation}\label{eq:pathbochner}
+ \E_s\|\nabla_y^2 q\|_F^2+
+ \E_s\nabla^2 V[(-1,\nabla_y q),(-1,\nabla_y q)]
+ =-\ell''(s)+\E_s(\mathcal Gq-f)^2 .
+\end{equation}
+Indeed $-\ell''=\E_s V_{ss}-\E_s f^2$ by differentiation under the
+integral, justified by the Hessian bounds and Gaussian tails on compact
+intervals of $s$. Integration by parts gives
+$\E_s f\,\mathcal Gq=\E_s\nabla_y V_s\cdot\nabla_y q$. Commuting the first
+derivatives through $\mathcal G$ gives
+$\E_s(\mathcal Gq)^2=\E_s\|\nabla_y^2 q\|_F^2+
+\E_s\nabla_y^2 V[\nabla_y q,\nabla_y q]$, proving the identity.
+
+The range of $\mathcal G$ on these tests is dense in the mean-zero subspace of
+$L^2(\mu_s)$. Indeed any function $h$ orthogonal to the range satisfies
+$\operatorname{div}_y(e^{-V}\nabla_y h)=0$ in distributions and is smooth
+by interior elliptic regularity. Testing against $h$ times a squared
+cutoff, equal to one on the ball of radius $N$ and zero outside the ball
+of radius $2N$, with cutoff gradient at most $C/N$, gives
+$\int_{|y|\le N}|\nabla_y h|^2\,d\mu_s\lesssim N^{-2}\E_s h^2$.
+Thus $h$ is constant.
+
+Take $\mathcal Gq_j\to f$ in $L^2(\mu_s)$. Applying \eqref{eq:pathpoincare}
+componentwise to $\nabla_y q_j$ and using \eqref{eq:pathbochner} gives
+\[
+ \limsup_j\E_s|\nabla_y q_j-\E_s\nabla_y q_j|^2
+ \lesssim R(-\ell''(s)).
+\]
+For a smooth bounded space-time test $\psi$ with bounded derivatives,
+differentiate the integral of $\psi(s,y-m_s)$ against $\mu_s$.
+Apart from the time derivative, the two terms are
+$-\E_s[\psi(s,y-m_s)f]-m_s'\cdot\E_s\nabla_y\psi(s,y-m_s)$.
+Since $m_s'=-\E_s[y f]=-\lim_j\E_s\nabla_y q_j$, integration by
+parts and Cauchy--Schwarz give
+\[
+ \frac{d}{ds}\int\psi\,d\bar\mu_s
+ \le\int\partial_s\psi\,d\bar\mu_s+
+ v(s)\left(\int|\nabla_y\psi|^2\,d\bar\mu_s\right)^{1/2},
+ \qquad v(s)=C\sqrt{R(-\ell''(s))}.
+\]
+Only the scalar derivative estimate is needed, so no measurable choice
+of approximating functions is involved.
+
+For completeness, on any subinterval $[l,r]$, testing against
+$\partial_s\psi+|\nabla_y\psi|^2/2\le0$ bounds the increment by
+$\tfrac12\int_l^r v^2$. Quadratic Kantorovich duality
+\cite[Theorem~5.10]{Villani} gives
+$W_2^2(\bar\mu_l,\bar\mu_r)\le(r-l)\int_l^r v^2$.
+Indeed for bounded Lipschitz initial data $h$ at $l$ take the infimum
+of $h(z)+|y-z|^2/(2(s-l))$ over $z$. This is Lipschitz in space and
+time and satisfies the equality almost everywhere by differentiation at
+a minimizer. Smooth convolution on smaller interior intervals preserves
+the inequality by convexity. Pass to the endpoints by continuity.
+Bounded Lipschitz initial data suffice by truncating the cost from
+above, taking cost transforms for the bounded Lipschitz costs and then
+letting the truncation increase. Tightness of the couplings gives
+convergence of the primal values and the full-cost infimum dominates
+the truncated one. Sum the distances over fine partitions and use
+continuity of $v$ to get $W_2(\bar\mu_a,\bar\mu_b)\le\int_a^b v$.
+
+\subsection*{Nonsmooth sections and the relative derivative}
+
+The section support functions in unit directions are finite concave
+functions of $s$. The coordinate directions and their negatives give
+a common bound on larger compact intervals, hence local uniform
+Lipschitz bounds for all these support functions. Thus the bodies are
+locally Lipschitz in Hausdorff distance. Their volumes and moments
+are locally Lipschitz as well, by the local positive inradius and the
+common outer bound. The inradius bound follows by interpolating an
+interior ball with sections on either side.
+
+Take the convex body of pairs $(s,y)$ on a larger compact interval
+strictly containing $[a,b]$ in its interior. Convolve its indicator
+with a centered Gaussian of covariance $\delta^2 I$, then multiply by
+$\exp(-\delta |(s,y)|^2/2)$. The negative logarithm of the result
+satisfies the smooth hypotheses, with lower bound $\delta I$ by
+log-concavity of the convolution and upper bound
+$(\delta+\delta^{-2})I$ by differentiating the Gaussian kernel, as in the proof of \cite[Theorem~1.2]{Stability}.
+The unnormalized section integrals through degree two converge
+uniformly near $[a,b]$. Indeed along any sequence $s_\delta\to s$
+there the integrands converge at every $y$ off the boundary of $K_s$,
+and the Gaussian tails outside a common ball give domination. Thus the
+log integrals converge locally uniformly to $\ell$, the maxima of the
+covariance norms converge to $R$ and the centered endpoint laws
+converge in $W_2$ by weak and second moment convergence.
+
+Write $\nu_\delta=-\ell_\delta''\,ds$ for the approximating curvature
+measures. They converge locally weakly to $\nu=-\ell''$ by concavity
+and distributional convergence. For any finite partition into
+intervals $J$ with interior division points free of atoms of $\nu$,
+Cauchy--Schwarz and the closed interval upper bound give
+\[
+ \limsup_{\delta\downarrow0}\int_a^b\sqrt{-\ell_\delta''(s)}\,ds
+ \le\sum_J\sqrt{|J|\nu(\overline J)} .
+\]
+Take partitions with mesh tending to zero. The step functions of cell
+averages of $\nu$ tend to $g$ almost everywhere by differentiation of
+measures, including when the outer endpoints carry atoms. Their square
+roots are bounded in $L^2$, hence converge in $L^1$ to $\sqrt g$.
+This proves \eqref{eq:pathcost}.
+
+For any centered coupling $(P,Q)$ with both covariance norms at most
+$R$, testing the difference of its covariance matrices against a
+symmetric matrix $H$ of Frobenius norm one gives
+\[
+ \big|\E (P-Q)^\top H(P+Q)\big|
+ \le 2\sqrt R\,(\E|P-Q|^2)^{1/2}.
+\]
+Fix a differentiability point of $C_s$ which is also a Lebesgue point
+of $\sqrt g$. Apply this bound and \eqref{eq:pathcost} on shrinking
+intervals from $s$, in the fixed coordinates given by $C_s^{-1/2}$.
+In these coordinates the bounds on the covariance norms tend to one, and $\ell$ changes only by an
+additive constant. Dividing by the interval length and taking the limit proves
+\eqref{eq:pathspeed}.
+
+\subsection*{Interpolation and moment tests}
+
+Let $(A,B)$ be an optimal quadratic coupling, and $P=(A+B)/2$.
+We recall the argument of \cite[(4.1)]{Stability}. By the convex
+potential characterization of optimality for quadratic cost
+\cite[Theorem~5.10(ii)]{Villani}, $B\in\partial\varphi(A)$ almost
+surely for a proper closed convex $\varphi$. Thus $A$ is the Lipschitz
+function of $P$ obtained by evaluating the gradient of the conjugate
+of $|\cdot|^2/2+\varphi$ at $2P$. The same holds for $B$ by reversing
+the roles. The complementary maps have positive semidefinite derivatives
+$D_0,D_1$ almost everywhere with $D_0+D_1=2I$. The law of $P$ is
+absolutely continuous since the map to $A$ sends null sets to null sets.
+The area formula on images of sets bounds its density by each of
+$\det D_0/|K_a|$ and $\det D_1/|K_b|$. Their geometric mean is at most
+$1/\sqrt{|K_a||K_b|}$ by log determinant concavity. The support
+inclusion gives \eqref{eq:pathdensity}.
+
+For a centered log-concave vector $Z$ with covariance norm at most $R$
+and any symmetric $H$ with $\|H\|_F=1$, we use, for $p\ge2$,
+\[
+ \|\langle v,Z\rangle\|_p\lesssim p\sqrt R\quad (|v|=1),\qquad
+ \|Z^\top HZ-\E Z^\top HZ\|_p\lesssim p^2 R .
+\]
+Here it suffices to work on bounded supports. In fact
+\eqref{eq:pathpoincare} gives for centered smooth scalar tests $f$,
+$\|f\|_p\lesssim p\sqrt R\,\||\nabla f|\|_p$. To see this, for
+$p>2$ apply the inequality to $|f|^{p/2}$ and use
+H\"older to get
+$\|f\|_p^2\le\|f\|_{p/2}^2+C p^2 R\||\nabla f|\|_p^2$.
+Here we divided by $\|f\|_p^{p-2}$ for nonzero $f$ and used
+$\|f\|_{p/2}\le\|f\|_p$. Halve the exponent until it is at most two
+and use \eqref{eq:pathpoincare} at two. The geometric sum gives the
+claimed bound.
+For the quadratic test use
+$\||HZ|\|_p\lesssim p\sqrt R$ by the linear estimate on the rows
+and the triangle inequality in $L^{p/2}$.
+
+The density ratio in \eqref{eq:pathdensity} differs from one by at
+most one in absolute value for $\gamma\le1/2$, and has mean absolute
+deviation from one at most $2(e^\gamma-1)$. For $\gamma>0$ apply
+H\"older with test exponent $p=\max(2,\log(2/\gamma))$ to the
+preceding linear and centered quadratic tests under $\mu_o$ about
+$m_o$. This bounds the difference of means by
+$C\sqrt R\,\gamma\log(2/\gamma)$ and the difference of covariance
+matrices in Frobenius norm by $C R\gamma\log^2(2/\gamma)$, including
+the correction for the change of mean. The estimates hold directly
+at zero. Finally
+\[
+ \Cov P=\tfrac12(C_a+C_b)-\tfrac14\Cov(A-B).
+\]
+Centering both endpoints preserves optimality since the change of
+quadratic cost is independent of the coupling. Thus
+$\|\Cov(A-B)\|_F\le\tr\Cov(A-B)=W_2^2(\bar\mu_a,\bar\mu_b)$.
+Together with \eqref{eq:pathcost} this proves
+\eqref{eq:pathmean} and \eqref{eq:pathcov}.
+
+\section{Proof of Theorem~\ref{th:transfer}}\label{sec:proof}
+
+First restrict the base to a slightly smaller concentric cube and
+rescale it. All data then extend past the boundary. Let $m(x),C(x)$
+be the centroid and covariance of $K_x$, and $\ell(x)=\log|K_x|$.
+They are locally Lipschitz by the support function argument in
+Section~\ref{sec:path}, applied on lines with uniform bounds on
+interior subcubes. Each interior section has full dimension by
+interpolation from an interior ball. We use no quantitative bound
+on its inradius. The functions $\ell$ and $u=\ell-V-\E(\ell-V)$ are
+even concave. The centroid is odd and the covariance is even.
+
+\subsection*{Normalization}
+
+Take a fixed linear change of the section coordinates to make
+$\E \Theta=0$, where $\Theta(x)=\log C(x)$ is the matrix logarithm.
+Indeed minimize $\E\|\log(P^{-1/2}C P^{-1/2})\|_F^2$ over positive
+definite $P$. The section covariance eigenvalues for fixed data are
+bounded above and away from zero by continuity on the smaller cube.
+This gives coercivity when an extreme eigenvalue of $P$ tends to zero or
+infinity. At a minimum vary $P$ as $P^{1/2}e^{sH}P^{1/2}$ with $H$
+symmetric. The eigenvalues inside the log are those of
+$e^{-sH/2}P^{-1/2}C P^{-1/2}e^{-sH/2}$. Differentiating the trace
+of the squared logarithm at zero gives
+$-2\tr(H\log(P^{-1/2}C P^{-1/2}))$, for example by polynomial
+approximation with first derivatives. This gives the normalization.
+It does not change the base law. Set $A=\|C\|_{\rm op}$.
+
+\subsection*{Comparison on the random chord}
+
+Use the pair $a,b$ from Lemma~\ref{lem:kernel}, both uniform on the
+cube, and set
+\[
+ z_s=a+s(b-a),\quad o=z_{1/2},\quad t=u(a)+\epsilon,\quad
+ \gamma=u(o)-\tfrac12(u(a)+u(b)).
+\]
+On $[-1,2]$ the function $u(z_s)+\epsilon$ lies between zero and
+$2t$. On $[0,1]$ the measure $\nu=-\ell''$ along this chord is
+dominated by $-u''$ and has mass at most $4t$, by the two exterior
+secants. With $w(s)=\min(s,1-s)$ we have $\int w\,d\nu\le2\gamma$
+by the midpoint formula. Thus the quantity $D_*$ of
+Lemma~\ref{lem:path} satisfies $D_*\le4t$ and, for $\gamma>0$,
+\[
+ D_*\le\int_0^1\frac{ds}{w(s)+\gamma/t}
+           \int(w+\gamma/t)\,d\nu
+      \le12\gamma\log(1+t/(2\gamma)).
+\]
+When $\gamma=0$ we have $D_*=0$.
+
+Along this chord $\|\Theta'\|_F\le\|C^{-1/2}C'C^{-1/2}\|_F$ almost
+everywhere. In an eigenbasis the divided differences of the logarithm
+at $\lambda,\mu>0$ are at most $1/\sqrt{\lambda\mu}$ by
+$2\sinh(s/2)\ge s$ for $s\ge0$. This proves the derivative bound,
+including by continuity at equal arguments. Consequently
+\begin{equation}\label{eq:increment}
+ \|\Theta(a)-\Theta(b)\|_F\le h_0=C_0\sqrt{D_*}\lesssim\sqrt t
+\end{equation}
+by \eqref{eq:pathspeed}. The same estimate holds for any two
+points of the chord between $a$ and $b$. Integrating the log derivative
+of each directional variance gives
+$e^{-h_0} C(o)\preceq C(z_s)\preceq e^{h_0}C(o)$, and likewise
+relative to $C(a)$ for $0\le s\le1$.
+
+Write $B(v)=v\log^2(e+1/v)$ for $v>0$, $B(0)=0$, and
+$R_f=f(a)+f(b)-2f(o)$. We claim
+\begin{equation}\label{eq:miderr}
+ \|R_\Theta\|_F\lesssim e^{C_1t}B(\gamma),\qquad
+ |R_m|\lesssim\sqrt{A(a)}e^{C_1t}B(\gamma).
+\end{equation}
+The actual midpoint defect of $\ell$ is at most $\gamma$, and $v\log(2/v)$ and $v\log^2(2/v)$ increase on $(0,1/4]$.
+When $\gamma\le1/4$ the mean estimate follows from
+\eqref{eq:pathmean}, with covariance norm at most $e^{h_0} A(a)$.
+Apply \eqref{eq:pathcov} after whitening at $o$. Put
+$\Xi_s=C(o)^{-1/2}C(z_s)C(o)^{-1/2}-I$. We get
+\[
+ \|\Xi_0+\Xi_1\|_F\lesssim e^{h_0}(D_*+B(\gamma)),\qquad
+ \|\Xi_s\|_F\lesssim e^{h_0}\sqrt{D_*}\quad(0\le s\le1).
+\]
+For the second inequality integrate \eqref{eq:pathspeed} in the
+normalized coordinates. To return to the original logarithms, expand
+along the two affine paths $C(o)^{1/2}(I+v\Xi_s)C(o)^{1/2}$ for
+$s=0,1$ and $0\le v\le1$. The first differential in the sum costs at
+most $\|\Xi_0+\Xi_1\|_F$ by the divided difference bound. The second
+derivative of log on an affine path is negative semidefinite by
+\[
+ \log P=\int_0^\infty [(1+r)^{-1}I-(P+rI)^{-1}]\,dr .
+\]
+Its absolute trace is the squared Frobenius norm of the relative
+derivative of the path, by differentiating $\log\det P$ twice.
+Here it is at most $e^{2h_0}\|\Xi_s\|_F^2$. Taylor integration gives
+\eqref{eq:miderr} since $D_*\lesssim e^t B(\gamma)$.
+If $\gamma>1/4$, use \eqref{eq:increment} on the two halves.
+For the mean, the interpolated law of \eqref{eq:pathdensity}
+has density at most $e^\gamma$ with respect to the midpoint law.
+Testing every centered scalar projection of unit direction by
+Cauchy--Schwarz bounds $|R_m|$ by $2e^{(\gamma+h_0)/2}\sqrt{A(a)}$.
+This proves both estimates since $\gamma\le2t$.
+
+For $j\ge2$ fixed, $\chi=\log(2/\epsilon)$ and any fixed $h>0$,
+\begin{equation}\label{eq:weightedB}
+ \E[e^{ht}B(\gamma)^j]\lesssim_{h,j}\epsilon^{j-1} \chi^{2j}\Delta .
+\end{equation}
+Hereafter take $\epsilon>0$ sufficiently small for the finitely many
+exponents used. For $\gamma\le\epsilon$ bound
+$\gamma^{j-1}\log^{2j}(e+1/\gamma)$ by
+$C_j\epsilon^{j-1}\chi^{2j}$ by writing $\gamma=\epsilon e^{-s}$.
+Use the weighted estimate following Lemma~\ref{lem:kernel} on the
+remaining factor $\gamma$. For $\gamma>\epsilon$ bound the logarithm
+by $C \chi$ and use the same estimate on $\gamma^j$.
+Fix $2<p\le\min(3,p_0)$. Since $\Theta$ is even of mean zero, (M1) and
+\eqref{eq:miderr} give
+\begin{equation}\label{eq:logmom}
+ \E\|\Theta\|_F^j\lesssim_j\epsilon^{j-1} \chi^{2j}\Delta,\qquad j=2,p .
+\end{equation}
+
+\subsection*{The largest conditional variance}
+
+For every fixed $q\ge1$ we show $\E A^q\lesssim_q1$ for sufficiently
+small $\epsilon$. For a unit direction $v$ in the section define $w_v$
+as the length between the two quantiles of its scalar projection at
+tail probability $e^{-\epsilon-u(x)}/4$. Each signed upper quantile
+is concave. It is the upper boundary of the superlevel set at level $e^{-\epsilon}/4$ of the cap mass
+$e^{u(x)}\Pr_{U_{K_x}}(v\cdot y\ge s)$, log-concave jointly in $(x,s)$
+by Pr\'ekopa's theorem. Adding the quantiles for $v$ and $-v$ gives
+the positive concave function $w_v$. They are continuous in direction
+since the projected laws have continuous strictly increasing distribution
+functions on their interior intervals. Put $w=\max_v w_v$.
+We have
+\[
+ c\sqrt A\le w\le C(1+u+\epsilon)\sqrt A,\qquad |W\nabla w|\le2w .
+\]
+Indeed for a scalar log-concave law the interquartile length is at most
+four standard deviations by Chebyshev. Beyond either quartile, tail
+probabilities decrease at least by a factor three with each further
+interquartile length by log-concavity of the tails. This also bounds
+the standard deviation by a constant times the interquartile length.
+For the gradient bound, the branches are uniformly Lipschitz on the
+smaller cube by interior concavity and boundedness. At any differentiability
+point of $w$ choose an active branch. For $\|z\|_\infty\le1$ the points
+$x\pm Wz/2$ lie in $Q$. For $0<s<1/2$ the branch at $x\pm sWz$ is
+at least $(1-2s)w(x)$. This bounds the derivative in both signs.
+
+For $g=w^q$, on every coordinate line
+$\sup g^2\le (2q+1)\E_j g^2$ by integrating the power of the tent
+below the branch at a maximum. Write
+$\Ent(F)=\E[F\log(F/\E F)]$. Tensorization and the weighted
+Poincar\'e inequality \cite[(3.4)]{Local} give
+\[
+ \Ent(g^2)\le\sum_j \E\Ent_j(g^2)
+ \lesssim_q\sum_j\E\Var_j(g)\lesssim_q\E|W\nabla g|^2
+ \lesssim_q\E g^2 .
+\]
+For the second estimate use $\log s\le s-1$ and
+$\Var_j(g^2)\le4\sup g^2\Var_j(g)$. Tensorization follows by
+conditioning one coordinate at a time and convexity of entropy
+by the log-sum inequality. Except on a set of probability $O(\Delta)$,
+$\|\Theta\|_F\le1$ and $u\le1$ by \eqref{eq:logmom} and
+Lemma~\ref{lem:base}, so $w$ is bounded there. A set of probability $b$
+has mass at most $(C_q+\log2)/\log(1/b)$ under density $g^2/\E g^2$
+by the log-sum inequality on the set and its complement. Thus at least
+half of $\E g^2$ lies in the bounded region, proving the claim.
+
+Let $H=\{A>e^2\}\cup\{u>1\}$. For fixed $q,h\ge0$ we need
+\begin{equation}\label{eq:optail}
+ \E[\one_H (1+A)^q e^{h(u+\epsilon)}]\lesssim_{q,h}\Delta .
+\end{equation}
+For $u>1$ this follows by Cauchy, the fixed moments just proved and
+$\E[u_+^2 e^{2h u_+}]\lesssim_h\Delta^2$. Otherwise it suffices to
+bound the upper tail alone for $q\ge1$. The function
+$F=(A^{q/2}-e^{q/2})_+$ is supported where $\|\Theta\|_F>1$, a set of
+probability $O(\Delta)$. The spectral gap of Lemma~\ref{lem:kernel}
+therefore gives
+\[
+ \E F^2\le2\Var F\lesssim \E|F(a)-F(b)|^2
+ \lesssim_q \E[\one_{\{A>e\}} A^q(u+\epsilon)] .
+\]
+Use the endpoint of larger $A$, exchangeability, and
+$|\log A(a)-\log A(b)|\le\|\Theta(a)-\Theta(b)\|_F$ in \eqref{eq:increment}.
+On $u\le\epsilon$ the cost is at most $C_q\epsilon(\E F^2+\Delta)$,
+so absorb the first term. Else use Cauchy with $\E A^{2q}$ and
+$\|u_+\|_2\lesssim\Delta$. This proves \eqref{eq:optail}.
+
+\subsection*{Completion of the comparison}
+
+Put $N=m-\Pi m$, with $\Pi m$ linear. For $j=2,p$,
+\[
+ \E |N|^j\lesssim_j \E[A(a)^{j/2} e^{jC_1t}B(\gamma)^j]
+ \lesssim_j \epsilon^{j-1}\chi^{2j}\Delta .
+\]
+Indeed apply (M1) and \eqref{eq:miderr}. If $a\notin H$ use
+\eqref{eq:weightedB}. If $a\in H$ use Cauchy with \eqref{eq:optail} and
+\eqref{eq:weightedB} at $2j$, costing $O_j(\epsilon^{j-1/2}\chi^{2j}\Delta)$.
+Consequently, writing $J(C)=\tr(C-I)-\log\det C$,
+\[
+ \E_\rho[J(C)+|N|^2]\lesssim
+ \E[e^u((1+A)\|\Theta\|_F^2+|N|^2)]\lesssim\epsilon \chi^4\Delta.
+\]
+Use the exponential remainder on each eigenvalue of $\Theta$. Off $H$ take
+the two second moments. On $H$ take H\"older with exponents $p/(p-2)$
+and $p/2$, using \eqref{eq:optail} and the $p$-th moments. This costs
+$O_p(\epsilon^{2-2/p}\chi^4\Delta)$.
+
+The loss in \eqref{eq:loss} is $\log\det S-\E_\rho\log\det C$
+by conditional entropy and the block determinant formula, with $S$
+the covariance remaining after optimal linear regression on $X$.
+Since $\E_\rho C\preceq S\preceq\E_\rho(C+NN^\top)$, concavity
+of log determinant and $\log s\le s-1$ bound this loss below by zero
+and above by the last error estimate. Strict concavity of log determinant forces the conditional covariance to be constant if the loss is zero. Strict monotonicity in positive definite order also forces $S=\E_\rho C$, equivalent to a linear conditional mean. The converse follows from the identity. For example an independent pair has zero loss even for nonuniform $X$. Lemma~\ref{lem:base} gives \eqref{eq:transfer}.
+
+On exhaustion by smaller cubes the original positive lower density
+bound, bounded $V$ and bounded diameters give positive lower bounds on
+the section volumes and hence on covariance eigenvalues for fixed data.
+Indeed each scalar projection has bounded density by the perpendicular
+area bound. Thus the covariance, entropy and log determinant integrals
+converge by domination. The infima converge by exhaustion. Take the
+final threshold half the preceding one. At $\Delta=0$, including
+$\epsilon=0$, the even linear estimate applied to $\ell$ and $-V$
+by exhaustion gives constant section volume and constant $V$. Equality
+in Brunn--Minkowski makes all sections translates. Since their volumes are equal, the convex inclusion
+is an equality, so the translation is affine in $x$. The centroids are odd,
+hence linear. Conversely such products have $\Delta=0$ and zero loss.
+This proves Theorem~\ref{th:transfer}.
+
+\section{Log-concave densities with a cubical projection}\label{sec:lift}
+
+In this section we prove Theorem~\ref{th:lift}.
+The comparison for bodies passes to densities without estimating the entropy
+of a high-dimensional approximating body. We use the increasing-dimensional
+cube construction of Fradelizi and Mar\'in Sola \cite[Lemma~5.1 and the proof of Proposition~5.1(i)]{FMS}.
+The additional coordinates make a contribution of fixed sign to the
+difference of gaps.
+
+\subsection*{The covariance identity}
+
+Write $C(x)=\Cov(\mu_x)$ and set
+\[
+ S=\Cov Y-\Cov(Y,X)(\Cov X)^{-1}\Cov(X,Y).
+\]
+This is the residual covariance after linear regression on $X$.
+Conditional entropy and the block determinant formula give
+\begin{equation}\label{eq:liftidentity}
+ G(X)+\E_\rho G(\mu_X)-G(X,Y)
+ =\log\det S-\E_\rho\log\det C(X).
+\end{equation}
+Since $S\succeq\E_\rho C(X)$, concavity of the log determinant gives
+the lower bound in \eqref{eq:liftloss}. The loss vanishes under the conditions stated in Theorem~\ref{th:lift} and only then, by the strict concavity argument in the proof of Theorem~\ref{th:transfer}. If an additional vector $T$
+has zero mean given $(X,Y)$ and covariance $A(x)$ given $X=x$, the
+right side of \eqref{eq:liftidentity} for the split $X,(Y,T)$ increases by
+\[
+ \log\det\E_\rho A(X)-\E_\rho\log\det A(X)\ge0 .
+\]
+Indeed both the conditional and residual covariance matrices are block
+diagonal between $Y$ and $T$. We use this identity for nondegenerate
+laws with finite integrals, as justified below.
+
+\subsection*{Approximation by convex bodies}
+
+Write the density as proportional to $e^{-\phi}$ for a closed even convex
+potential $\phi$ with minimum zero at zero, allowing the value $+\infty$.
+For each positive integer $N$ use the centrally symmetric convex body
+\[
+ K_N=\{(x,y,t):\phi(x,y)+N\|t\|_\infty\le N,\quad t\in\R^N\}.
+\]
+In fact $\phi(z)\ge a|z|-b$ for some $a>0$ and finite $b$ depending on
+the law. A positive sublevel containing a ball around zero has finite
+volume by integrability, hence is bounded by convexity. Compare along
+rays outside a larger ball to obtain the stated bound. The set $K_N$
+has interior since $\phi$ is continuous near zero.
+
+The marginal densities in $(x,y)$ of the uniform laws on $K_N$ are
+proportional to
+\[
+ F_N(x,y)=(1-\phi(x,y)/N)_+^N\uparrow F(x,y)=e^{-\phi(x,y)} .
+\]
+The last $N$ coordinates given $(x,y)$ are uniform on a centered cube.
+We may therefore apply the covariance identity to discard them before
+passing to any limit.
+
+Fix $0<s<1$ and restrict the base of each law to $sQ$, rescaling by
+$1/s$ to return to $Q$. The gaps are invariant under this rescaling.
+The functions $p_N(x)=\int F_N(x,y)\,dy$ increase to
+$p(x)=\int F(x,y)\,dy$. By Pr\'ekopa's theorem they are log-concave,
+hence continuous in the interiors of their positivity sets. For large $N$
+the positivity set of $p_N$ contains a neighborhood of $sQ$. Indeed
+$p_N$ is eventually positive at every vertex of $s'Q$ for any fixed
+$s<s'<1$. Use convexity and then Dini's theorem on $sQ$ to get uniform
+convergence there. Since $p$ has positive minimum there, the normalized
+marginals, their logarithms and the parameters $\epsilon,\Delta$
+converge on the rescaled cube.
+
+For the restricted marginals of $(X,Y)$ the conditional densities of $Y$
+are bounded by $C'e^{-a|y|}$ uniformly in $x\in sQ$ and all large $N$,
+by the common positive lower bound on $p_N$. For the limiting law this
+holds on the entire open cube since $\inf\log\rho>-\infty$. These constants
+may depend on the fixed law, dimensions and, for the approximations, on $s$.
+In particular conditional second moments are bounded. All one-dimensional
+conditional projections have bounded densities, by integration of the
+envelope in perpendicular directions. Their variances are bounded below
+by a positive constant since an interval of sufficiently small fixed length
+about the mean has mass at most one half. Thus the conditional log
+determinants are bounded. Entropies are finite by the same envelope and
+$|v\log v|\le C''\sqrt v$ on bounded ranges of nonnegative $v$. For the
+full lifted laws on $sQ$ these finiteness assertions follow in the same way
+from bounded support and positive lower marginal density for each fixed
+sufficiently large $N$.
+
+As $s\uparrow1$ the infimum of $\log p$ on $sQ$ cannot be below its
+infimum on the open cube, and the mean converges by boundedness.
+Take $\epsilon_*$ strictly below the threshold of
+Theorem~\ref{th:transfer}. For $s$ sufficiently close to one and then $N$
+sufficiently large, that theorem applies to the restricted $K_N$. By
+\eqref{eq:liftidentity} and the nonnegative contribution of the extra
+coordinates, both inequalities pass to the restricted $(x,y)$ marginal.
+In \eqref{eq:liftidentity} only covariance integrals, conditional log
+determinants and the base gap are needed. The preceding bounds give their
+convergence by dominated convergence, first as $N\to\infty$ on $sQ$ and
+then as $s\uparrow1$. The infima converge by exhaustion. This proves
+\eqref{eq:liftloss} and \eqref{eq:lifttransfer}.
+
+\subsection*{The case $\Delta=0$}
+
+By Lemma~\ref{lem:base} we have $\Delta\ge0$. The even linear estimate \cite[Lemma~3.1, (3.3)]{Local} applied to $-u$
+gives $\E|u|\le C\Delta$, by restriction to interior cubes and passage
+to the limit. Thus $\Delta=0$ forces the base density to be constant. In this case the asserted independence also follows from \cite[Theorem~1.2]{Stability} after regression and whitening. We give a direct proof, in which the conditional density at $x$ is the quotient $F(x,\cdot)/p(x)$ of the functions above.
+Fix any unit direction $v$ in the fiber. The conditional densities $f_x$
+of $v^\top Y$ are then jointly log-concave in $x$ and the scalar coordinate,
+by integrating out the perpendicular directions and dividing by a constant.
+For two interior base points $a,b$ and their midpoint $o$, let $P_a,P_b$
+be the increasing conditional quantiles and $P=(P_a+P_b)/2$.
+Throughout $(0,1)$ the quantile derivatives are reciprocal densities,
+since the scalar densities are positive and continuous on the interiors
+of their support intervals. Thus
+\[
+ f_o(P)P'\ge\frac{P_a'+P_b'}{2\sqrt{P_a'P_b'}}\ge1 .
+\]
+The integral of the left side is at most one by substitution. Hence the
+two quantiles differ by a constant, and the law of $P$ under the uniform probability on $(0,1)$ has density $f_o$.
+The scalar means therefore satisfy the midpoint identity. This holds in
+every direction, so the vector means satisfy that identity and the
+centered conditional laws coincide by uniqueness from their scalar
+projections. The mean map is bounded, hence affine, and oddness makes it
+linear. This proves the asserted independence after a shear. The converse
+is immediate from uniformity of the base.
+
+\section{Sharpness of the covariance loss}\label{sec:sharpness}
+
+The factor $\Lambda(\epsilon)$ in \eqref{eq:liftloss} has optimal order
+already for $d=k=1$. In \eqref{eq:loss} it has optimal order for uniform
+bodies with $d=1$ when the transverse dimension can grow. In both examples
+the fibers are centrally symmetric and their means are zero. More precisely, along sequences with $\epsilon\downarrow0$ and $\Delta>0$, the loss is bounded below by a positive absolute multiple of $\Lambda(\epsilon)\Delta$, and $G(X)\sim\Delta$. Thus the order is sharp relative to either $\Delta$ or $G(X)$.
+
+For $R>2$ take the planar density proportional to
+\[
+ e^{-|y|}\one_{\{|x|\le1,\ |y|\le R-|x|\}} .
+\]
+It is even and log-concave. Set $a=R-|x|$, $\delta=e^{-R}$ and
+$w(x)=e^{|x|}$. The marginal is proportional to
+$1-e^{-a}=1-\delta w$. Since $\E w=e-1$ and
+$\E[(3x^2-1)w]=2e-5>0$, uniform expansion on $[-1,1]$ gives
+\[
+ \epsilon=\delta+O(\delta^2),\qquad
+ \Delta=(2e-5)\delta+O(\delta^2).
+\]
+Here the minimum marginal value is the limit at either endpoint.
+The conditional variance is
+\[
+ v(x)=2-\frac{(a^2+2a)e^{-a}}{1-e^{-a}}
+     =2-\delta R^2(w(x)+o(1)),
+\]
+uniformly as $R\to\infty$, by integrating the exponential tail.
+The loss in \eqref{eq:liftidentity} is therefore
+\begin{equation}\label{eq:sharploss}
+ \log\E_\rho v-\E_\rho\log v
+   =\left(\frac{\Var(w)}8+o(1)\right)\delta^2 R^4 .
+\end{equation}
+Indeed the linear terms in the Taylor expansion at two cancel, the
+quadratic terms give $\Var_\rho(v)/8$, and $\rho$ tends uniformly to one.
+Here $\Var(w)$ uses the uniform base and is strictly positive.
+Since $\Lambda(\epsilon)\Delta\sim(2e-5)\delta^2 R^4$, this proves
+the first assertion.
+
+For a uniform example take integers $k=k(R)$ with $R^2/k\to0$ and
+use the symmetric convex body
+\[
+ |x|\le1,\qquad \sum_{j=1}^k |y_j|\le k,\qquad |y_1|\le R-|x| .
+\]
+Without the last constraint $y$ is uniform on the ball $\sum_j|y_j|\le k$, and $T=|y_1|$
+satisfies $\Pr(T>z)=(1-z/k)^k$ for $0\le z\le k$ by slicing the ball.
+Thus $\Pr(T>a)=\delta(w(x)+o(1))$ uniformly, by expanding the logarithm.
+The same marginal calculation now gives
+$\epsilon\sim\delta$ and $\Delta\sim(2e-5)\delta$. Let
+$v_k=\E T^2=2k^2/((k+1)(k+2))$, with expectation here under the
+uncut ball. Given $T>a$, the variable $T-a$ has the law of
+$(1-a/k)T$ under the uncut distribution. Consequently its first
+two moments are bounded and
+$\E[T^2\mid T>a]=a^2+O(a+1)$. The variance in the first transverse
+coordinate after the cut is
+\[
+ v_k-\frac{\Pr(T>a)}{1-\Pr(T>a)}
+          \big(\E[T^2\mid T>a]-v_k\big)
+ =v_k-\delta R^2(w(x)+o(1)).
+\]
+Expanding at $v_k\to2$ gives the same loss \eqref{eq:sharploss}
+from this coordinate. All conditional covariance matrices are diagonal
+by the coordinate reflections, so the other coordinates add
+nonnegative logarithmic Jensen differences. In both examples $\rho=1-\delta(w-\E w)+o(\delta)$ uniformly. Hence $\E[\rho\log\rho]=O(\delta^2)$ and $3\E_\rho x^2=1-(2e-5)\delta+o(\delta)$. Substitution gives $G(X)\sim\Delta$ as asserted.
+
+\section{Products of moving ellipsoids}\label{sec:balls}
+
+Write $B_k$ for the Euclidean unit ball in dimension $k$ and $\TV$ for
+total variation distance, half the integral of the absolute density
+difference. The next statement allows independent changes of shape,
+orientation and center subject to the convexity and symmetry of $K$.
+
+\begin{theorem}\label{th:balls}
+Let $K$, $V$, $Z$, $\epsilon$ and $\Delta$ be as in Theorem~\ref{th:transfer}, and suppose that in fixed direct sum coordinates
+\[
+ K_x=\prod_{i=1}^n (m_i(x)+M_i(x)^{1/2}B_{k_i}),\qquad M_i(x)\succ0,
+ \qquad k_i\ge1,\ \sum_{i=1}^nk_i=k,
+\]
+for every interior $x$, with vectors $m_i(x)\in\R^{k_i}$ and symmetric matrices $M_i(x)$. Put $\mathcal P=Q\times\prod_i B_{k_i}$.
+For $0\le\epsilon\le\epsilon_*$ with $\epsilon_*>0$ sufficiently small and absolute one has
+\[
+ G(Z)-\sum_i G(B_{k_i})\ge\Delta/2,\qquad
+ \inf_L\TV(Z,U_{L\mathcal P})\le C\Delta ,
+\]
+with absolute $C$ and $L$ ranging over invertible linear maps.
+Equality $G(Z)=\sum_iG(B_{k_i})$ holds precisely when $V$ is constant and, after a linear shear, the sections $K_x$ do not depend on $x$.
+\end{theorem}
+
+The first inequality and rigidity follow from Theorem~\ref{th:transfer}
+and additivity of the gap. For $d=1$, a single ellipsoid and linear centers the inequality $G(Z)\ge G(B_k)$ is proved in \cite[Proposition~4.4]{Fibers} without a condition on the projected density. For $k\ge2$ one has $G(B_k)>0$ by comparing
+the integral of squared radius with a cube of the same volume. Both
+covariance matrices are scalar and the ball strictly minimizes this
+integral by comparison on the two set differences. For $k=1$ the gap
+is zero.
+
+\subsection*{Curvature in all matrix entries}
+
+Restrict first to slightly smaller cubes as before. For each block
+take fixed coordinates with $\Theta_i=\log M_i$ of uniform mean zero as in
+Section~\ref{sec:proof}. Put $\ell_i=\tfrac12\tr \Theta_i$,
+$\ell_0=\E V-V$, so $u=\sum_{i=0}^n\ell_i$. Each summand is even
+concave by symmetry and Brunn--Minkowski, since each block separately
+satisfies the convex inclusion for sections. The centers are odd.
+
+Suppress the block index. Along a base line use primes for derivatives
+and put
+\[
+ A=M^{-1/2}M'M^{-1/2},\quad T=M^{-1/2}M''M^{-1/2},\qquad
+ H=\tfrac12 A^2-T .
+\]
+For every unit vector $a$ we have
+\[
+ 2|a^\top M^{-1/2}m''|\le (a^\top A a)^2/2-a^\top T a\le a^\top H a .
+\]
+Indeed differentiate the concave functions
+$\sqrt{v^\top M v}\pm v\cdot m$ for fixed $v$, then at the point choose
+$v=M^{-1/2}a$. Hence $H$ is positive semidefinite. Sum in an orthonormal
+basis in which the components of $M^{-1/2}m''$ have equal absolute values.
+It follows that
+\[
+ -\ell''=\tfrac12\tr H+\tfrac14\tr A^2,\qquad
+ \sqrt k |m''|\le e^{\|\Theta\|_F/2}(-\ell'').
+\]
+The formulas apply as measures. Indeed on interior compact intervals
+the centers and support radii have derivatives of bounded variation
+by the two concavity conditions. The same holds for the entries of $M$
+by polarization of squared radii. The product rule uses the continuous
+representative for every locally Lipschitz coefficient. Terms quadratic
+in first derivatives are carried by Lebesgue measure. Take a common
+dominating measure and use a countable dense set of $v$ first to justify
+the pointwise choice, omitting terms with $A$ on the singular part.
+
+We also have, with $s$ the line parameter,
+\begin{equation}\label{eq:balllog}
+ \|\Theta'\|_F^2\,ds\le4(-\ell''),\qquad \|\Theta''\|_F\le6(-\ell'').
+\end{equation}
+The first is the divided difference bound of Section~\ref{sec:proof}.
+For the second take $R_t=(M+tI)^{-1}$ and differentiate the resolvent
+integral there to get
+\[
+ \Theta''=\int_0^\infty(R_t M'' R_t-2R_t M' R_t M' R_t)\,dt .
+\]
+In the first term use $M''=M^{1/2}(A^2/2-H)M^{1/2}$. The two positive
+terms before subtraction have combined trace $\tr(A^2/2+H)$ since
+$\int_0^\infty R_t^2\,dt=M^{-1}$. The other integral with its sign
+reversed is positive semidefinite with trace $\tr A^2$ by twice
+differentiating the log determinant on the affine path of velocity
+$M'$. These traces bound the Frobenius norm and give \eqref{eq:balllog}.
+The derivatives under the integral are justified by the local upper
+and positive lower matrix bounds and finite variation on compact
+intervals.
+
+\subsection*{A common bound for large eigenvalues and centers}
+
+Put $b_i=\|\Theta_i\|_F$, $b=(\sum_i b_i^2)^{1/2}$. By
+Lemma~\ref{lem:signed} and \eqref{eq:balllog},
+$\sum_i\E b_i\lesssim\sum_{i\ge1}\Delta_{\ell_i}\le\Delta$ up to
+an absolute constant. Moreover
+\[
+ \Psi=\sum_i(\sqrt{1+b_i^2}-1),\qquad \Phi=10u+\Psi
+\]
+satisfy $\E\Psi\lesssim\Delta$ and $\Phi$ is concave.
+Indeed the function of the matrix entries defining each summand has
+gradient and Hessian operator norm at most one. The second derivative
+on a line is bounded above by $\|\Theta_i''\|_F+\|\Theta_i'\|_F^2\,ds$,
+including for the singular part. Set
+\[
+ J=(\Phi-\E\Phi)_++\sum_{i=0}^n(\ell_i)_+.
+\]
+The upper tail argument of Lemma~\ref{lem:base} and the even linear
+estimate give $\|J\|_p\le Cp\Delta$ for $p\ge1$.
+Since $b^2\le2\Psi+\Psi^2$ and $\Psi\le J+C\epsilon$, we have for
+each fixed $a>0$ and sufficiently small $\epsilon$
+\[
+ \E[e^{a b}b]\lesssim_a\Delta,\quad
+ \E[e^{a b}J^2]\lesssim_a\Delta^2,\qquad
+ \E[e^{a b}|W\nabla u|^2]\lesssim_a\epsilon\Delta .
+\]
+For the first use $\E b\lesssim\Delta$ on $b\le1$, and on $b>1$
+use $b\le C J$ there and expand the exponential. For the second
+use $b\le C(1+J)$ and the same series. For the third split at
+$J=\epsilon$, using $|W\nabla u|\le2(u+\epsilon)\le2(J+\epsilon)$
+and $\E|W\nabla u|\lesssim\Delta$.
+
+Apply Lemma~\ref{lem:signed} to each $\sqrt{k_i}m_i$ with multiplier
+$e^{b/2}$, and sum. After linear shears the resulting bound is
+$\sum_i\sqrt{k_i}\E|m_i|\lesssim I$ with $I=\E[e^{b/2}Z_u]$.
+By \eqref{eq:balllog}, $|W\nabla b|^2\le4Z_u$ almost everywhere,
+using the absolutely continuous density. Thus one integration by
+parts with the locally Lipschitz multiplier gives
+\[
+ \begin{aligned}
+ I &=4\Delta-4\E[(e^{b/2}-1)x\cdot W\nabla u]
+        +\tfrac12\E[e^{b/2}(W\nabla b)\cdot(W\nabla u)]\\
+   &\le 4\Delta+C\Delta+C\sqrt{I\epsilon\Delta}.
+ \end{aligned}
+\]
+Use $|W\nabla u|_1\le2(J+\epsilon)$ for the middle term, with
+$e^{b/2}-1\le b e^{b/2}$ and $b^2\le C b e^b$. This proves $I\lesssim\Delta$.
+
+\subsection*{Total variation}
+
+First replace the base law by uniform probability at cost
+$O(\Delta)$ by Lemma~\ref{lem:base}. Compare each conditional
+factor with the unit ball. Translation of that ball by $y$ has cost
+at most $C\sqrt k |y|$ by integration on parallel chords, since
+$|B_{k-1}|/|B_k|\lesssim\sqrt k$ with $|B_0|=1$.
+Linear deformation by $e^{\Theta/2}$ has cost at most
+$C(|\tr \Theta|+\|\Theta\|_F)$. Indeed test $e^{t\Theta/2}U_{B_k}$ against smooth
+functions bounded in absolute value by one. Differentiate under
+the integral and integrate by parts on the unit ball. The volume
+term costs at most $|\tr \Theta|/2$ and the boundary term at most
+$k\E_a|a^\top \Theta a|/2$ for a uniform unit vector $a$. Use
+\[
+ \E_a(a^\top \Theta a)^2=
+ \frac{(\tr \Theta)^2+2\|\Theta\|_F^2}{k(k+2)}
+\]
+by spherical symmetry, integrate in $t$ from zero to one and approximate
+bounded tests in the sum of the two measures. Translate both laws
+together for the deformation comparison. The sum of all costs averaged
+under uniform probability is $O(\Delta)$ by the preceding estimates
+and $\sum_i\E|\ell_i|\lesssim\Delta$. This gives the claim by the
+product bound for total variation. Exhaust the cube as in
+Theorem~\ref{th:transfer}, using convergence in total variation
+before rescaling and invariance of the distance under that rescaling.
+
+\section{Alignment of bounded-dimensional sections}\label{sec:align}
+
+Fix an integer $r\ge1$. In the setting of Theorem~\ref{th:transfer},
+suppose that in one fixed direct sum decomposition the interior section is
+\[
+ K_x=\prod_{i=1}^N K_{i,x}\ \times\ \prod_{j=1}^m E_{j,x}.
+\]
+Here the $K_{i,x}$ have dimensions $k_i\le r$ and the $E_{j,x}$ are
+ellipsoids of arbitrary dimensions $l_j$. All factors have nonempty
+interior in their summands. Here $1\le k_i\le r$, $l_j\ge1$ and $\sum_i k_i+\sum_j l_j=k$. Either list may be empty, with empty sum zero and empty product a point, as long as the other list is nonempty. Write $B_l$ for
+the Euclidean unit ball in dimension $l$. Each family separately satisfies
+the convex inclusion along segments in the base, by projection. Neither
+the centroids nor the shapes need be fixed.
+
+\begin{theorem}\label{th:alignment}
+Let $r$, $K$, $V$, $Z$ and the factors $K_{i,x}$, $E_{j,x}$ be as above. There is $\epsilon_r>0$ depending only on $r$ such that, if $\epsilon\le\epsilon_r$, then
+\begin{equation}\label{eq:mixedgap}
+ G(Z)-\sum_{j=1}^mG(B_{l_j})
+ \ge \tfrac12\Delta+\E_\rho\sum_{i=1}^N G(K_{i,X}).
+\end{equation}
+Suppose in addition that each $K_{i,x}$ is centrally symmetric about
+its centroid and that for almost every $x$
+\begin{equation}\label{eq:sectionTV}
+ \inf_P \TV(U_{K_{i,x}},U_P)\le A\, G(K_{i,x}),
+\end{equation}
+where $0<A<\infty$ and $P$ ranges over parallelepipeds centered at that
+centroid. For
+\[
+ \mathcal P=Q\times\prod_{i=1}^N[-1,1]^{k_i}\times\prod_{j=1}^m B_{l_j}
+\]
+one has
+\begin{equation}\label{eq:mixedTV}
+ G(Z)-\sum_{j=1}^mG(B_{l_j})
+ \ge c_{r,A}\inf_L\TV(Z,U_{L\mathcal P}),
+\end{equation}
+with $c_{r,A}>0$ independent of the base dimension, the numbers of
+factors and the ellipsoid dimensions. Here $L$ ranges over invertible
+linear maps. Under these additional hypotheses the left side of \eqref{eq:mixedTV} vanishes only if $V$ is constant and, after
+a linear shear, the sections do not depend on $x$ and every $K_{i,x}$ is a parallelepiped.
+Conversely any uniform law on an invertible linear image of $\mathcal P$ has zero
+excess.
+\end{theorem}
+
+In particular the sectional hypothesis holds with an absolute constant
+for arbitrary centrally symmetric planar factors by the planar stability
+lemma in \cite[Lemma~5.2]{Fibers}, and is immediate for intervals. The inequality
+\eqref{eq:mixedgap} itself follows from Theorem~\ref{th:transfer} by
+additivity on independent products and affine invariance. We prove the
+stability assertion by finding a single reference parallelepiped for each
+bounded-dimensional factor. When the sections are exact parallelepipeds they have common edge directions \cite[Lemma~4.2]{Fibers}. Here we need a quantitative form of this fact.
+
+\subsection*{A comparison of scalar quantiles}
+
+Work first on a slightly smaller concentric cube rescaled to $Q$, so that
+the section data extend to a neighborhood. In a single bounded-dimensional
+block write $m(x)$ for the centroid, $C(x)$ for covariance,
+$\ell(x)$ for the logarithm of its volume and
+$\Delta_i=-\E[(3|x|^2-d)\ell(x)]$.
+Support functions are concave in $x$ and locally uniformly Lipschitz
+over unit directions. Volumes and moments are also locally Lipschitz,
+by Hausdorff continuity with this Lipschitz bound and the common positive
+inradius on compact subcubes. For the latter, interpolate a fixed interior
+ball with fibers beyond the subcube. A Hausdorff error $h$ between bodies
+of inradius at least $a$ gives inclusions in dilates by $1+h/a$ about
+their respective ball centers, which suffices for the moment assertion.
+
+For a fixed unit direction $v$ let $P_x$ be the increasing quantile of the
+scalar projection in this direction under the uniform section law.
+Write $f_x$ for its probability density and $\sigma_x^2=v^\top C(x)v$.
+For nearby base points $a$,$b$ and midpoint $o$ set
+\[
+ \gamma=\ell(o)-\tfrac12(\ell(a)+\ell(b)),\qquad
+ P=(P_a+P_b)/2,\qquad T=P_a-P_b .
+\]
+The function $e^{\ell(x)}f_x(y)$ is log-concave in $(x,y)$ by integration
+over the perpendicular variables. A prime below denotes differentiation
+in the quantile variable $z\in(0,1)$. The reciprocal density formula gives
+\[
+ e^\gamma f_o(P)P'\ge
+ \frac{P_a'+P_b'}{2\sqrt{P_a'P_b'}}
+ =\left(1-\frac{(T')^2}{4(P')^2}\right)^{-1/2}
+ \ge1+\frac{(T')^2}{8(P')^2}.
+\]
+Thus the law of $P$ under uniform probability on $(0,1)$ has density at
+most $e^\gamma f_o$, so its distance in total variation to that law
+of density $f_o$ is at most $e^\gamma-1$. Also
+$\int_0^1 (T'/P')^2\le8(e^\gamma-1)$.
+
+The support length of each projection is at most $C_r\sigma_x$.
+Indeed contraction by $1/4$ about either extreme point gives two sets
+of mass at least $4^{-r}$ separated by half the support length, so use
+the variance identity for two independent copies. By unimodality,
+$P_x'(z)\le C_r\sigma_x/\min(z,1-z)$, integrating on the side of
+the quantile away from a mode. We can take $a$,$b$ so close that
+$\sigma_a,\sigma_b\le2\sigma_o$ in all directions and $\gamma\le1$.
+Consequently
+\[
+ \Var T\le\int_0^1 |T-T(1/2)|^2\,dz
+ \le 4\int_0^1\min(z,1-z)^2 |T'|^2\,dz
+ \le C_r\sigma_o^2\gamma .
+\]
+The middle inequality follows by integration by parts with weights
+$z$ and $1-z$ on the two half intervals and then Cauchy--Schwarz.
+Boundedness gives zero endpoint terms.
+
+The law of $P$ is supported in the midpoint projection interval. Thus
+its mean differs from the midpoint mean by at most $C_r\sigma_o\gamma$.
+Taking all directions, we obtain the following signed estimate along
+each line in the base, now using primes for derivatives on that line,
+\begin{equation}\label{eq:alignmean}
+ |m''|\le C_r\sqrt{\|C\|_{\rm op}}\,(-\ell'')
+\end{equation}
+as measures. Indeed divide the centered second differences by the squared
+half-spacing and test against nonnegative smooth functions of compact
+support. The corresponding second differences of $-\ell$ converge weakly
+as positive measures and the multiplier is continuous. Project first on
+a countable dense set of unit directions to obtain the vector measure
+bound.
+
+For $j=2,4$ write $M_j(x)$ for the $j$-th centered moment of the scalar
+projection. The corresponding centered moment of $P$ differs from $M_j(o)$
+by at most $C_r\sigma_o^j\gamma$, using the total variation and mean
+bounds on the common interval. Center each endpoint quantile at its
+own mean. Their average is the centered $P$ and the integral of their
+squared difference equals $\Var T$. Taylor expansion about their average
+and Cauchy--Schwarz therefore yield
+\[
+ \begin{aligned}
+ |M_j(a)+M_j(b)-2M_j(o)|&\le C_r\sigma_o^j\gamma,\\
+ |M_j(a)-M_j(b)|&\le C_r\sigma_o^j\sqrt\gamma .
+ \end{aligned}
+\]
+After scaling by $\sigma_o^j$, the second moment stays bounded away
+from zero. Applying the same Taylor argument to $(z,w)\mapsto z/w^2$
+shows that the directional kurtosis $F_v=M_4/M_2^2$ satisfies
+\[
+ |F_v(a)+F_v(b)-2F_v(o)|\le C_r\gamma.
+\]
+Thus $\ell\pm c_r F_v$ are concave for sufficiently small $c_r>0$,
+by local midpoint concavity and continuity. Both are even by central
+symmetry of the full body. Applying \cite[Lemma~3.1, (3.3)]{Local}
+to their negatives and adding gives
+\begin{equation}\label{eq:alignfourth}
+ \E|F_v-\E F_v|\le C_r\Delta_i .
+\end{equation}
+
+\subsection*{A common shear and coordinates}
+
+Choose fixed linear coordinates separately in each bounded-dimensional
+block so that $\Theta_i=\log C_i$ satisfies $\E \Theta_i=0$, as in the proof of
+Theorem~\ref{th:transfer}. We give the estimates needed for total
+variation, including summability over blocks.
+
+First, along each base line,
+\begin{equation}\label{eq:alignmatrix}
+ \|\Theta_i''\|_F\le C_r(-\ell_i''),\qquad
+ \|\Theta_i'\|_F^2\,ds\le C_r(-\ell_i''),
+\end{equation}
+where $s$ parametrizes the line. Indeed the second moment comparisons
+in all directions give, after congruence by $C(o)^{-1/2}$,
+two endpoint covariances $I+B_\pm$ with
+$\|B_\pm\|_{\rm op}\le C_r\sqrt\gamma$ and
+$\|B_++B_-\|_{\rm op}\le C_r\gamma$.
+Their arithmetic and harmonic means differ from $I$ by at most
+$C_r\gamma$ in operator norm by expanding the inverses. In the original
+coordinates both means lie between $(1\pm C_r\gamma)C(o)$.
+The mean of the two logarithms lies between the logarithms of the
+harmonic and arithmetic means. This follows from operator concavity
+of log applied to the matrices and to their inverses. By operator
+monotonicity the log second difference is $O_r(\gamma)$ in operator
+norm. Comparing the endpoint covariances directly in matrix order gives
+a log first difference of size $O_r(\sqrt\gamma)$. These log properties
+also follow from the resolvent integral and convexity and order reversal
+of inversion. Use $k_i\le r$ and pass to measures as for
+\eqref{eq:alignmean}, squaring the first differences first, to get
+\eqref{eq:alignmatrix}.
+
+We now center each $\ell_i$ by subtracting its mean. Include also the
+centered log volumes of the ellipsoids and $\E V-V$ in the sum giving $u$.
+For each bounded-dimensional factor replace its summand by the
+$2k_i^2$ functions
+\[
+ \frac{\ell_i\pm c_r(\Theta_i)_{ab}}{2k_i^2},\qquad 1\le a,b\le k_i .
+\]
+They are even concave functions of mean zero by \eqref{eq:alignmatrix}
+for sufficiently small $c_r>0$, and have sum $\ell_i$. Denote the sum
+of the positive parts in the resulting decomposition of $u$ by $J$, and
+the sum of the absolute values by $S$. The even linear estimate of
+\cite[Lemma~3.1, (3.3)]{Local} and the upper tail bound for mean-zero
+concave functions give
+\[
+ \begin{aligned}
+ S&=2J-u\le2J+\epsilon,&
+ \E S&\le C\Delta,& \|J\|_p&\le C p\Delta\quad(p\ge1),\\
+ \sum_{i=1}^N\|\Theta_i\|_F&\le C_r S .
+ \end{aligned}
+\]
+Indeed the nonnegative curvature costs of the summands add to $\Delta$,
+and the last bound follows by subtracting the members of each pair.
+For a fixed $a>0$ and sufficiently small $\epsilon$ we have
+$\E[J^j e^{aJ}]\le C_a\Delta^j$ for $j=1,2$ by expansion.
+The upper tail bound used here also follows by applying log-concavity
+of the survival function of each summand to the two levels at plus
+and minus four times its mean absolute value.
+
+There are linear shears, one per block, after which
+\begin{equation}\label{eq:aligncost}
+ \sum_{i=1}^N\E\big(\|\Theta_i\|_F+|m_i|\big)\le C_r\Delta .
+\end{equation}
+We give the details for the centers. Write
+$W=\operatorname{diag}(1-x_j^2)$,
+$Z_u=\tr(-W\nabla^2 u\,W)$ with uniform measure normalization and
+$B=\tfrac12\max_{1\le i\le N}\|\Theta_i\|_F$, taking zero for an empty list.
+Apply Lemma~\ref{lem:signed} to \eqref{eq:alignmean} with weight
+$C_r e^B$. The mean of each $m_i$ is zero by oddness.
+Summing the resulting estimates bounds the sheared mean cost by
+$C_r I$, where $I=\E[e^B Z_u]$. Here we use nonnegativity of the
+weighted curvature measures of all summands.
+
+At differentiability points the active norm in $B$ and
+\eqref{eq:alignmatrix} give $|W\nabla B|^2\le C_r Z_u$ almost everywhere,
+using the absolutely continuous density. This follows by taking coordinate
+derivatives at points where the individual norms and the maximum are
+differentiable. On the zero level the derivative vanishes almost everywhere.
+Integration by parts with the Lipschitz multiplier $e^B$ gives
+\[
+ I=4\Delta-4\E[(e^B-1)x\cdot W\nabla u]
+       +\E[e^B(W\nabla B)\cdot(W\nabla u)].
+\]
+As in the marginal estimates, $|W\nabla u|_1\le2(u+\epsilon)$,
+$\E |W\nabla u|\le C\Delta$ and $\Delta\le2\epsilon$.
+The middle term is $O_r(\epsilon\Delta)$ and
+$\E e^B |W\nabla u|^2\le C_r\epsilon\Delta$. Indeed on $J\le\epsilon$
+use $B\le C_r S\le C_r(2J+\epsilon)$ and the first moment bounds for
+$S$ and $|W\nabla u|$. Else use the exponential second moment of $J$.
+The last term is at most $C_r(I\epsilon\Delta)^{1/2}$ in absolute value.
+This proves $I\le C_r\Delta$ and \eqref{eq:aligncost}.
+
+\subsection*{Determining the reference cubes}
+
+For $k\le r$ let $Q_*=[-\sqrt3,\sqrt3]^k$, of covariance $I$.
+Choose a finite set $\mathcal V_k$ of unit vectors that determines every
+homogeneous quartic. For example normalize the nonzero points of
+$\{0,1,2,3,4\}^k$ and use univariate interpolation in succession.
+For an orthogonal matrix $O$ let $H(O)$ be the list of directional
+kurtoses of $OQ_*$ on this set. The associated quartic is
+\[
+ 3|v|^4-\tfrac65\sum_{j=1}^k ((O^\top v)_j)^4 .
+\]
+If $\mathcal S_k$ is the group of signed permutation matrices, then
+\begin{equation}\label{eq:alignaxes}
+ \min_{S\in\mathcal S_k}\|O_1-O_2 S\|_F\le C_r |H(O_1)-H(O_2)|.
+\end{equation}
+Indeed the maxima of the sum of fourth powers on the sphere determine
+the unsigned axes. Also the derivative at the identity in a skew
+direction $T$ is a nonzero constant times
+$\sum_{i,j} T_{ij}v_i^3v_j$, so has trivial kernel by the distinct
+monomials for $i\ne j$. The same holds at any orthogonal matrix by
+a change of variables in the polynomial. If \eqref{eq:alignaxes} failed,
+compactness and the identification of the axes would give two sequences
+converging to a common limit after applying minimizing signed permutations.
+A subsequential limit of the differences normalized to unit norm would
+be tangent there by orthogonality, contradicting injectivity of the derivative.
+
+In block $i$ set $k=k_i$, $F(x)=(F_v(x))_{v\in\mathcal V_k}$ and
+\[
+ \omega(x)=G(K_{i,x})+\|\Theta_i(x)\|_F+|m_i(x)|
+\]
+in the sheared coordinates. At almost every $x$ some orthogonal $O$ satisfies
+\begin{equation}\label{eq:alignapprox}
+ \TV(U_{K_{i,x}},U_{OQ_*})+|H(O)-F(x)|\le C_{r,A}\omega(x).
+\end{equation}
+For $\omega(x)$ bounded below by a fixed positive constant this follows from
+the range estimate for the scalar projections. Otherwise first remove
+the centroid. The centered support lies in a fixed ball by that estimate
+and smallness of $\|\Theta_i(x)\|_F$. Choose a centered parallelepiped as in
+\eqref{eq:sectionTV} with cost at most twice the bound, taking a limit
+in the zero case. For small enough $\omega(x)$ this parallelepiped lies in a
+fixed larger ball. Indeed each end quarter in any projection contains
+mass at least $4^{-k}$ by contraction about an extreme point.
+Thus second and fourth moments differ by $O_{r,A}(G(K_{i,x}))$, and the
+covariance of the parallelepiped is within $O_{r,A}(\omega(x))$ of $I$.
+This also justifies the limit at zero by compactness of the defining
+matrices with singular values bounded above and away from zero.
+
+By polar decomposition the approximating body is $T O Q_*$ with $T$
+the positive square root of its covariance. Hence
+$\|T-I\|_F\le C_{r,A}\omega(x)$. Replacing $T$ by $I$ and restoring the translation
+costs $O_{r,A}(\omega(x))$ in total variation, by sandwiching the perturbed
+cube between dilates by factors $1\pm C_{r,A}\omega(x)$.
+The normalized fourth moments change by at most this order since the
+supports are bounded and variances bounded below. This proves
+\eqref{eq:alignapprox}.
+
+\subsection*{Putting the factors together}
+
+By \eqref{eq:alignaxes} and \eqref{eq:alignapprox}, for almost all $x$,$y$,
+\[
+ \TV(U_{K_{i,x}},U_{K_{i,y}})
+ \le C_{r,A}\big(\omega(x)+\omega(y)+|F(x)-F(y)|\big).
+\]
+For the two orthogonal cubes use the same sandwich estimate after
+minimizing over signed permutations. Integrate at independent uniform
+base points and apply \eqref{eq:alignfourth}. Hence there is a point $y$ with $\E_x\TV(U_{K_{i,x}},U_{K_{i,y}})+\omega(y)\le C_{r,A}(\E \omega+\Delta_i)$, where $\E_x$ is the uniform mean over $x$.
+Replace that section by the cube in \eqref{eq:alignapprox}. This gives
+one fixed reference per block without a measurable selection of
+orientations.
+
+The marginal retaining the base and all ellipsoids has the same
+projected density and potential $V-\sum_i\log |K_{i,x}|$ up to a
+constant. This potential is even convex and bounded for the fixed data.
+By Theorem~\ref{th:balls} this marginal is within $C\Delta$ in total
+variation of the family of linear images of $Q\times\prod_j B_{l_j}$.
+For no ellipsoids use the marginal estimate $\TV(X,U_Q)\le C\Delta$.
+To replace all other factors by their fixed cubes, one may first
+change the base distribution to uniform and then restore it, at total
+cost at most $2\TV(X,U_Q)$. At fixed base point use the sum bound
+for total variation of products. By \eqref{eq:aligncost}, the sum
+of all costs is at most
+\[
+ C_{r,A}\left(\Delta+\E_\rho\sum_i G(K_{i,X})\right),
+\]
+since $\sum_i\Delta_i\le\Delta$, the gaps in \eqref{eq:sectionTV}
+are nonnegative and $\rho$ is bounded below absolutely. This proves
+\eqref{eq:mixedTV} by \eqref{eq:mixedgap}.
+
+The restrictions to smaller cubes can be removed by exhaustion.
+For fixed data the original positive lower bound on the projected
+density and boundedness of the body and $V$ bound each factor volume
+away from zero. Thus all sectional gaps are bounded for fixed data,
+by bounded support and the resulting uniform bounds on scalar projection
+densities. The mean log density and $\Delta$ converge and the infimum of
+the uncentered log density cannot decrease on restriction. Take the final
+threshold half as large as in the proof. The restricted joint laws
+converge in total variation before rescaling, and the distance to linear
+images is invariant under this rescaling. Finally zero excess forces
+$\Delta=0$ and vanishing gaps in \eqref{eq:sectionTV}. Theorem~\ref{th:transfer}
+gives a product after a shear with constant potential, and the first
+list consists of parallelepipeds by \eqref{eq:sectionTV} and compactness
+as above. The converse follows from affine invariance and additivity.
+
+\section{Arbitrary planar factors}\label{sec:skew}
+
+In this section we prove Theorem~\ref{th:skew}. We are in the setting of Section~\ref{sec:align} with $r=2$, where all the $K_{i,x}$ are planar and need not satisfy \eqref{eq:sectionTV}.
+Only the full body is required to be centrally symmetric.
+Individual planar gaps can be negative. We control their negative
+contributions by the area gained on averaging a section with its
+reflection.
+
+\subsection*{A planar estimate}
+
+For a planar convex body $B$ write
+\[
+ a(B)=\frac{|(B-B)/2|}{|B|}-1,\qquad
+ \tau(B)=\inf_P \TV(U_B,U_P),
+\]
+where the parallelogram $P$ has the same centroid as $B$.
+Both quantities are invariant under invertible affine maps.
+
+\begin{lemma}\label{lem:skewplane}
+For every $\eta>0$ there are $c_\eta>0$ and $C_\eta<\infty$ such that
+\[
+ G(B)\ge c_\eta \tau(B)-\eta a(B)-C_\eta a(B)^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+We prove $G+\eta a\ge c_\eta \tau$ for all sufficiently small $a$.
+Otherwise take a sequence with $a\to0$, $\tau>0$ and
+$G+\eta a\le o(1)\tau$, suppressing the argument $B$.
+Normalize a maximal inscribed triangle to a fixed triangle. Each
+barycentric coordinate of every point of $B$ has absolute value at most
+one by maximality. Thus we have compactness up to subsequences, and
+universal bounds on $a$ and $|G|$. By equality in Brunn--Minkowski
+the limit is centrally symmetric about its centroid. Since its gap is
+nonpositive it is a parallelogram by \cite[Lemma~5.2]{Fibers}. Hence $\tau\to0$, by translating this parallelogram to
+the current centroid.
+
+Map a parallelogram of cost at most $2\tau$ onto $Q_2=[-1,1]^2$.
+The centroid of $B$ is now zero. We have $|B\triangle Q_2|=O(\tau)$ by
+the overlap formula for total variation, and $B$ converges to $Q_2$
+in Hausdorff distance. Indeed every fixed inner box at each vertex
+eventually meets $B$, giving $(1-o(1))Q_2\subset B$ by convexity.
+A fixed protrusion beyond a side would force a fixed excess area by
+joining the protruding point to the parallel diameter of the inner
+square.
+
+We adapt the face calculation of \cite[Sections~2--4]{Local}, see also its planar version in \cite[Lemma~5.2]{Fibers}, keeping
+the positive and negative faces separate. For the gauge $k$ of $B$ set
+\[
+ F_{i,\sigma}(z)=k(\sigma(e_i+z e_j))-1,\qquad
+ \{i,j\}=\{1,2\},\quad \sigma=\pm1,\quad |z|\le1 .
+\]
+Use $\E_z$ for uniform expectation on this interval and a bar for
+averaging also over the four faces. The functions $F$ are convex,
+uniformly $o(1)$, and $\overline{|F|}=O(\tau)$ by the radial area formula.
+On each face put $\mathcal L_{i,\sigma}=\E_z[(3z^2-1)F_{i,\sigma}]\ge0$.
+Let $A$ be the ratio of the area of $B$ to that of $Q_2$, and $I$ the
+corresponding ratio of the integrals of $|x|^2$. Radial integration gives
+\[
+ A=\overline{(1+F)^{-2}}=1-2\bar F+o(\tau),\qquad
+ I=\tfrac14\overline{(3+3z^2)(1+F)^{-4}}
+   =1-4\bar F-\overline{\mathcal L}+o(\tau).
+\]
+The error bounds use $\overline{F^2}=o(\tau)$. Bounding the determinant
+by the squared half-trace now gives
+\[
+ G(B)\ge4\log A-2\log I=2\overline{\mathcal L}+o(\tau).
+\]
+Hence $a=o(\tau)$ and each $\mathcal L_{i,\sigma}=o(\tau)$.
+
+By \cite[Lemma~3.1, (3.3)]{Local}, each $F_{i,\sigma}/\tau$ differs from
+an affine function by $o(1)$ in $L^1$. The coefficients are bounded by
+the integral bound. Passing to a subsequence gives
+\[
+ F_{i,\sigma}(z)/\tau\longrightarrow \alpha_{i,\sigma}+\beta_{i,\sigma} z
+\]
+in $L^1$ and locally uniformly on $(-1,1)$ by convexity.
+Indeed an integral bound on the absolute value gives inner upper bounds
+by averaging. For a lower bound at $z$ take two separated points farther to one side where the function is bounded. By convexity its value at $z$ lies above the line through these two points. Hence the functions are locally equicontinuous.
+
+We claim $\beta_{i,+}=\beta_{i,-}$. Fix $i$ and omit it in subscripts. For
+$\theta=e_i+z e_j$, $|z|\le1/4$, let $r_\pm(z,w)$ be the largest $r$ with
+$r\theta\pm w e_j\in\pm B$, respectively, for $w=0,\pm1/4$.
+These numbers tend uniformly to one by the square inclusions.
+The gauge equation is
+$r(1+F_\pm(z\pm w/r))=1$. Thus uniformly on this interval
+\[
+ r_\pm(z,w)=1-\tau(\alpha_\pm+\beta_\pm(z\pm w))+o(\tau).
+\]
+The radius of $(B-B)/2$ in the parametrization $r\theta$ is at least
+the average of the two radii for any one choice of $w$.
+Taking the better sign of $w=\pm1/4$ gains
+$\tau|\beta_+-\beta_-|/8+o(\tau)$ over their unshifted average. On every ray of
+every face the unshifted average is already a lower bound.
+In the radial area integral replacing the average of the squared
+unshifted radii by the square of their average costs only $o(\tau)$,
+since each radius differs from one by $o(1)$ uniformly and $O(\tau)$ in
+$L^1$. Unequal slopes would therefore force $a\gtrsim \tau$, a
+contradiction.
+
+Write $\beta_i$ for the common slope. Consider the parallelogram given by
+\[
+ \sigma(x_i+\tau \beta_i x_j)\le 1-\tau \alpha_{i,\sigma}
+ \qquad(i=1,2,\ \sigma=\pm1,\ j\ne i).
+\]
+Its gauge is the maximum of the four ratios of the two sides.
+On each face it is $1+\tau(\alpha_{i,\sigma}+\beta_i z)+O(\tau^2)$ outside
+strips of length $O(\tau)$ at the ends, since there the corresponding
+ratio wins. Everywhere it differs from one by $O(\tau)$.
+Its gauge thus differs from that of $B$ by $o(\tau)$ in face $L^1$, so
+the symmetric difference has area $o(\tau)$. Their centroids differ by
+$o(\tau)$ by boundedness of the supports. Translating the parallelogram
+to zero costs only $o(\tau)$ by its bounded perimeter, contradicting the
+definition of $\tau$. This proves the assertion for small $a$. The universal bound
+on $|G|$ and $\tau\le1$ give the lemma for larger $a$ by increasing $C_\eta$.
+\end{proof}
+
+\subsection*{The area comparison along the local coupling}
+
+Use the fixed coordinates of Section~\ref{sec:align} in each planar
+block, with $\E \Theta_i=0$ for $\Theta_i=\log C_i$. In one such block write $h$ for
+the support function on the unit circle and $p$ for its mean. After a translation, which removes
+the first harmonics of $h$, write $h=p(1+f)$ with $f$ containing only harmonics
+of order at least two. On this subspace use the Hilbert norm
+\[
+ \|f\|_*^2=\frac1{2\pi}\int_0^{2\pi}(f'^2-f^2).
+\]
+It is equivalent to the $H^1$ norm by the Fourier expansion. The area
+of the block is
+\[
+ \tfrac12\int_0^{2\pi}(h^2-h'^2)=\pi p^2(1-\|f\|_*^2).
+\]
+For a smooth support with positive radius of curvature use the boundary
+parametrization $hn+h'n'$ for $n=(\cos\theta,\sin\theta)$ and integrate
+the signed area. In general smooth by averaging small rotations and
+adding a small disk, then use convergence in $H^1$ and Hausdorff
+distance. Averaging with the reflection removes the odd harmonics,
+so with $v=(1-\|f\|_*^2)^{1/2}>0$ we have
+\begin{equation}\label{eq:skewarea}
+ a=\|f_{\rm odd}\|_*^2/v^2 .
+\end{equation}
+Here oddness refers to the antipodal map on the circle.
+
+Take the pair of base points of Lemma~\ref{lem:kernel}, which we call $\xi,\zeta$ here, and its midpoint $o$.
+Use subscripts for the base point in a single block. With
+$\ell(x)=\log |K_{i,x}|$ put
+$\gamma_i=\ell(o)-(\ell(\xi)+\ell(\zeta))/2$. Add the two support functions
+and expand the area to obtain
+\[
+ \left|\frac{K_{i,\xi}+K_{i,\zeta}}2\right|
+ =\frac\pi4(p_\xi v_\xi+p_\zeta v_\zeta)^2+
+ \frac{\pi p_\xi p_\zeta}4\big((v_\xi-v_\zeta)^2+\|f_\xi-f_\zeta\|_*^2\big).
+\]
+The first term is at least the geometric mean of the areas, and the
+left side is at most the area at $o$. Consequently
+\[
+ \|f_\xi-f_\zeta\|_*^2\le\min\{4,4v_\xi v_\zeta(e^{\gamma_i}-1)\}\le C\gamma_i.
+\]
+
+Let $F$ be the Hilbert vector of the odd parts in all planar blocks.
+It is measurable by the Fourier coefficients and is odd in the base
+point by central symmetry of the full body. Put $R=\|F\|$.
+The sum of the $\gamma_i$ is at most the midpoint defect of $u$ by
+concavity of the remaining terms in $u$. Lemma~\ref{lem:kernel} and
+the moment estimate at the end of Section~\ref{sec:kernel} give
+\[
+ \E\|F(\xi)-F(\zeta)\|^2\lesssim\Delta,\qquad
+ \E\|F(\xi)-F(\zeta)\|^4\lesssim\epsilon\Delta .
+\]
+Apply the ordinary variance bound for this pair on each Hilbert
+coordinate and sum to get $\E R^2\lesssim\Delta$. Apply it next to
+$R^2$ and use Cauchy--Schwarz on the product of the difference and
+the sum of the two lengths. This gives
+\[
+ \E R^4\lesssim\Delta^2+(\epsilon\Delta\,\E R^4)^{1/2},
+ \qquad \E R^4\lesssim\epsilon\Delta ,
+\]
+since $\Delta\le2\epsilon$.
+
+Write $a_i(x)=a(K_{i,x})$ and $b_i(x)=\|\Theta_i(x)\|_F$.
+When $b_i\le1$ all projection widths are bounded above and below
+by absolute positive constants, by the variance lower bound on width
+and the quarter contraction argument of Section~\ref{sec:align}.
+Taking a diameter as the base for triangles to the two perpendicular
+extremes bounds the area below. Thus $v$ in \eqref{eq:skewarea} is
+bounded below absolutely. For $b_i>1$ use the universal bound on $a_i$
+from the triangle normalization. Therefore
+\[
+ \sum_i a_i\lesssim R^2+\sum_i b_i^2,\qquad
+ \sum_i a_i^2\lesssim R^4+\sum_i b_i^2 .
+\]
+The paired concave summands in Section~\ref{sec:align} give
+$\sum_i b_i\lesssim S\le2J+\epsilon$ and
+$\E_\rho S^2\lesssim\epsilon\Delta$, by splitting at $J=\epsilon$
+and using $\rho\le e^J$. These estimates require no symmetry within
+a section. Also $\|(\rho-1)_+\|_2\lesssim\Delta$ by
+Lemma~\ref{lem:base}. For both sums the extra positive density on
+indices with $b_i\le1$ costs at most
+$C\E[(\rho-1)_+ R^2]\lesssim\Delta\sqrt{\epsilon\Delta}$, since the
+individual odd norms are at most one. Hence
+\begin{equation}\label{eq:skewcost}
+ \E_\rho\sum_i a_i\lesssim\Delta,\qquad
+ \E_\rho\sum_i a_i^2\lesssim\epsilon\Delta .
+\end{equation}
+
+\subsection*{Absorption and alignment}
+
+Apply Lemma~\ref{lem:skewplane} in \eqref{eq:mixedgap}. Choose $\eta$
+so that the first cost from \eqref{eq:skewcost} is at most $\Delta/8$,
+then take $\epsilon$ small enough that the second cost is at most
+$\Delta/8$. This gives
+\[
+ G(Z)-\sum_j G(B_{l_j})\ge
+ \tfrac14\Delta+c_\eta\E_\rho\sum_i \tau(K_{i,X}) .
+\]
+The alignment proof in Section~\ref{sec:align} applies with
+$\tau(K_{i,x})$ in place of $G(K_{i,x})$ in the definition of the
+approximation cost in \eqref{eq:alignapprox}. Indeed the approximating
+parallelogram centered at the centroid is available by definition.
+The estimates on centroids and log covariances were independent of
+the symmetry within a section, and the directional kurtoses are even
+in $x$ since opposite sections are reflections. Thus the total variation
+distance in \eqref{eq:skewTV} is at most
+$C(\Delta+\E_\rho\sum_i \tau(K_{i,X}))$. This proves the asserted bound.
+
+As before one may restrict to smaller concentric cubes and pass to
+the limit. The distance $\tau$ is continuous for Hausdorff convergence of
+full-dimensional bodies, by translating each centroid to zero and
+using total variation convergence there. Finally zero excess forces
+$\Delta=0$ and all distances $\tau$ to vanish. The product assertion of
+Theorem~\ref{th:transfer} and compactness of the approximating
+parallelograms give the stated rigidity. The converse follows by
+linear invariance and additivity.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\small
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{FMS} M.~Fradelizi and F.~Mar\'in Sola, \emph{Entropy, slicing problem and functional Mahler's conjecture}, Indiana Univ. Math. J. \textbf{75} (2026), no.~3, 825--843. Numbers are cited from \href{https://arxiv.org/abs/2406.07406v1}{arXiv:2406.07406v1}.
+\bibitem{Goel} D.~Goel, \emph{The Sharp Slicing Conjecture for Symmetric Convex Bodies and Its Entropy Form Stand or Fall Together, Equality Cases Included}, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.25664165}{doi:10.5281/zenodo.25664165}.
+\bibitem{Stability} D.~Goel, \emph{Even Isotropic Log-Concave Laws Near the Cube Have Nearly the Cube's Entropy per Dimension, with Sharp Exponents}, Zenodo (2026), version 1, \href{https://doi.org/10.5281/zenodo.25670097}{doi:10.5281/zenodo.25670097}.
+\bibitem{Local} D.~Goel, \emph{The Cube Locally Maximizes the Isotropic Constant among Origin-Symmetric Convex Bodies}, Zenodo (2026), version 1, \href{https://doi.org/10.5281/zenodo.25671062}{doi:10.5281/zenodo.25671062}.
+\bibitem{Fibers} D.~Goel, \emph{No Symmetric Convex Body with Parallel Box or Ellipsoid Sections Centered on a Line Beats the Cube's Isotropic Constant}, Zenodo (2026), version 1, \href{https://doi.org/10.5281/zenodo.25675608}{doi:10.5281/zenodo.25675608}.
+\bibitem{SZ} Z.~Song and X.~Zhang, \emph{An $O(1)$ bound for the KLS constant}, preprint (2026), \href{https://arxiv.org/abs/2610.01447v3}{arXiv:2610.01447v3}.
+\bibitem{Villani} C.~Villani, \emph{Optimal Transport: Old and New}, Grundlehren der mathematischen Wissenschaften \textbf{338}, Springer, Berlin, 2009.
+\end{thebibliography}
+\end{document}
