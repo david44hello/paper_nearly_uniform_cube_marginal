@@ -1,33 +1,39 @@
 # A Nearly Uniform Cube Projection Carries the Sharp Slicing Bound from the Sections to the Whole Symmetric Convex Body
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v1` (2026-12-27)  
+**Version:** `v2` (2026-12-29)  
 **Permanent record:** https://mathpreprints.org/PWRFP.PZNXV  
-**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25675795  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25763906  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25675794
 
 ## Abstract
 
 The entropy form of the sharp slicing conjecture for symmetric convex bodies states that the gap G(Z) = 2h(Z) − n log 12 − log det Cov(Z) is never negative when the random vector Z in ℝ^n has an even log-concave density, where h is the differential entropy. The gap is zero for the uniform law on a cube. We split Z = (X, Y) and compare its gap with the gap of X plus the average gap of the conditional laws of Y given X. The difference between this sum and G(Z) is a nonnegative loss. It equals the log determinant of the covariance left after linear regression of Y on X minus the mean log determinant of the conditional covariance of Y given X. Suppose that X is supported on a cube, with density ρ relative to the uniform probability there, and let ε be the uniform mean of log ρ minus its infimum over the interior of the cube. We prove that for 0 < ε ≤ ε_* the loss is at most C ε log^4(2/ε) G(X), where the constants ε_* > 0 and C do not depend on the dimensions of X and Y. The order of this bound is best possible already for densities in the plane. It follows that the gap of Z is at least the average conditional gap, and strictly larger unless X is uniform and Y − LX is independent of X for some linear map L. The conditional laws need not be symmetric, and their gaps may be negative. For uniform laws on centrally symmetric convex bodies with such a projection we also obtain linear stability, when the sections are products of planar convex bodies and ellipsoids in fixed complementary subspaces. The gap minus that of the corresponding product P of a cube and Euclidean balls is then at least an absolute constant times the total variation distance to the uniform laws on linear images of P. The planar factors need not be centrally symmetric. The conjecture remains open in general.
 
+## Lean 4 Verification
+
+Lean source link (when available): https://github.com/david44hello/paper_nearly_uniform_cube_marginal/tree/main/lean
+
+All main theorems of version 2 of the paper (Theorems 1.1, 1.2, 1.3, 8.1, and 9.1, together with the abstract's bound of the loss by `G(X)` and the planar sharpness example of Section 7; 7 compared declarations in all, plus 15 supporting library results) are proved unconditionally in Lean 4 (`v4.37.1`) using only Lean's three standard axioms, with no assumed external theorems, no custom axioms, and no unchecked numerical inputs. The Song–Zhang dimension-free Poincaré inequality is proved in-tree from the KLS project in Lean Pool. All seven compared declarations match their Lean statements in `RegistryChallenge.lean` under `lake comparator`, and all seven checker runs passed across five distinct kernel implementations (`Lean 4`, `leanchecker-paranoid`, `lean4lean`, `nanoda`, `con-leche`, and `con-ron`). The second example of Section 7, the asymptotic constants of the planar example, and the printed form of Lemma 4.1 are not formalized; see [`lean/README.md`](lean/README.md), [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md), and [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv) for exact statements, alternate lemma forms, and verification instructions.
+
+Theorem numbers as in version 2 of the paper.
+
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_nearly_uniform_cube_marginal/
+
 ## Contents
 
-- `paper/nearly_uniform_cube_marginal_v1.pdf`: the paper (v1, 26 pages).
-- `paper/nearly_uniform_cube_marginal_v1.tex`: its LaTeX source.
-- `lean/`: Lean 4.37.1 formalization of all 7 compared main results (Theorems 1.1, 1.2, 1.3, 8.1, 9.1 and the two Abstract bounds) with no custom axioms and no external hypotheses.
+- `paper/nearly_uniform_cube_marginal_v2.pdf`: the paper (v2, 26 pages).
+- `paper/nearly_uniform_cube_marginal_v2.tex`: its LaTeX source.
+- `lean/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.
 
-## Lean 4 verification
-
-Lean 4 and `nanoda` checked all 7 compared main results of version 1 of the paper unconditionally using only Lean's three standard axioms (no custom axioms and no external hypotheses), and Comparator matched all 7 proved declarations to their stated Lean declarations in `RegistryChallenge.lean`. See [lean/WHAT_TO_READ.md](lean/WHAT_TO_READ.md) and [lean/CLAIM_MAP.tsv](lean/CLAIM_MAP.tsv) for the full declaration map and notes on additional library results.
-
-- Lean 4 source: https://github.com/david44hello/paper_nearly_uniform_cube_marginal/tree/main/lean (checked with `lake comparator` and `nanoda`).
-- Local verification (from `lean/`): `./scripts/check.sh`.
+Earlier versions remain available at their tags.
 
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
-- The new Lean formalization and documentation (`lean/`, `README.md`): Copyright (C) Dave Goel 2026–now. All rights reserved. Third-party files under `lean/` retain their original licenses; see [LICENSE](LICENSE), [NOTICE](NOTICE), and `lean/licenses/`.
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now, and for the files of other public libraries in `lean/` their authors, see `NOTICE`. All rights reserved.
+- Earlier public files and adapted portions listed by path or revision in `NOTICE` retain their original Apache-2.0 terms (see `NOTICE`).
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
