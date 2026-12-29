@@ -1,0 +1,35 @@
+# Copyright (C) Dave Goel 2026--now. See LICENSE.
+name = "cube_marginal"
+version = "0.1.0"
+defaultTargets = ["CubeMarginal", "RegistrySolution"]
+leanOptions = {autoImplicit = false, relaxedAutoImplicit = false}
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "CubeMarginal"
+
+[[lean_lib]]
+name = "LogConcaveEntropy278"
+
+[[lean_lib]]
+name = "CubeLocal"
+
+[[lean_lib]]
+name = "Fibers"
+
+[[lean_lib]]
+name = "TauCeti"
+
+[[lean_lib]]
+name = "LeanPool"
+leanOptions = { pp.unicode.fun = true, relaxedAutoImplicit = false, maxSynthPendingDepth = 3 }
+
+[[lean_lib]]
+name = "RegistrySolution"
+
+[[lean_lib]]
+name = "RegistryChallenge"

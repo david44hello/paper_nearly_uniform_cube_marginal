@@ -1,0 +1,247 @@
+Third-party notices for the Lean formalization
+
+The files named below contain work of others. They were shortened to the required declarations, with adjusted imports and module names for Lean 4.37.1. The folders lean/LeanPool and lean/TauCeti at the end keep the upstream module names. Original licenses and credits apply.
+
+lean/CubeLocal/Brouwer/LogRank/Brouwer/Adjacent.lean
+https://github.com/sarimsarfraz/log-rank/blob/b237825eaf188a7d6307686c26705a9b7a9623ff/LogRank/Brouwer/Adjacent.lean
+Apache-2.0, see lean/licenses/LICENSE.logrank.
+
+lean/CubeLocal/Brouwer/LogRank/Brouwer/Extensions.lean
+https://github.com/sarimsarfraz/log-rank/blob/b237825eaf188a7d6307686c26705a9b7a9623ff/LogRank/Brouwer/Extensions.lean
+Apache-2.0, see lean/licenses/LICENSE.logrank.
+
+lean/CubeLocal/Brouwer/LogRank/Brouwer/Faces.lean
+https://github.com/sarimsarfraz/log-rank/blob/b237825eaf188a7d6307686c26705a9b7a9623ff/LogRank/Brouwer/Faces.lean
+Apache-2.0, see lean/licenses/LICENSE.logrank.
+
+lean/CubeLocal/Brouwer/LogRank/Brouwer/Grid.lean
+https://github.com/sarimsarfraz/log-rank/blob/b237825eaf188a7d6307686c26705a9b7a9623ff/LogRank/Brouwer/Grid.lean
+Apache-2.0, see lean/licenses/LICENSE.logrank.
+
+lean/CubeLocal/Brouwer/LogRank/Brouwer/Main.lean
+https://github.com/sarimsarfraz/log-rank/blob/b237825eaf188a7d6307686c26705a9b7a9623ff/LogRank/Brouwer/Main.lean
+Apache-2.0, see lean/licenses/LICENSE.logrank.
+
+lean/CubeLocal/Brouwer/LogRank/Brouwer/Mesh.lean
+https://github.com/sarimsarfraz/log-rank/blob/b237825eaf188a7d6307686c26705a9b7a9623ff/LogRank/Brouwer/Mesh.lean
+Apache-2.0, see lean/licenses/LICENSE.logrank.
+
+lean/CubeLocal/Brouwer/LogRank/Brouwer/Orders.lean
+https://github.com/sarimsarfraz/log-rank/blob/b237825eaf188a7d6307686c26705a9b7a9623ff/LogRank/Brouwer/Orders.lean
+Apache-2.0, see lean/licenses/LICENSE.logrank.
+
+lean/CubeLocal/Brouwer/LogRank/Brouwer/Parity.lean
+https://github.com/sarimsarfraz/log-rank/blob/b237825eaf188a7d6307686c26705a9b7a9623ff/LogRank/Brouwer/Parity.lean
+Apache-2.0, see lean/licenses/LICENSE.logrank.
+
+lean/CubeLocal/Brouwer/LogRank/Brouwer/Redundant.lean
+https://github.com/sarimsarfraz/log-rank/blob/b237825eaf188a7d6307686c26705a9b7a9623ff/LogRank/Brouwer/Redundant.lean
+Apache-2.0, see lean/licenses/LICENSE.logrank.
+
+lean/CubeLocal/Brouwer/LogRank/Brouwer/Simplex.lean
+https://github.com/sarimsarfraz/log-rank/blob/b237825eaf188a7d6307686c26705a9b7a9623ff/LogRank/Brouwer/Simplex.lean
+Apache-2.0, see lean/licenses/LICENSE.logrank.
+
+lean/CubeLocal/Brunn/PDEFoundation/Ambient/Basic.lean
+https://github.com/mathschaeffner/EllipticRegularityLean/blob/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002/PDEFoundation/Ambient/Basic.lean
+Apache-2.0, see lean/licenses/LICENSE.elliptic.
+
+lean/CubeLocal/Brunn/PDEFoundation/FunctionalInequalities/BrunnMinkowski/Core.lean
+https://github.com/mathschaeffner/EllipticRegularityLean/blob/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002/PDEFoundation/FunctionalInequalities/BrunnMinkowski/Core.lean
+Apache-2.0, see lean/licenses/LICENSE.elliptic.
+
+lean/CubeLocal/Brunn/PDEFoundation/FunctionalInequalities/PrekopaLeindler/Induction.lean
+https://github.com/mathschaeffner/EllipticRegularityLean/blob/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002/PDEFoundation/FunctionalInequalities/PrekopaLeindler/Induction.lean
+Apache-2.0, see lean/licenses/LICENSE.elliptic.
+
+lean/CubeLocal/Brunn/PDEFoundation/FunctionalInequalities/PrekopaLeindler/LayerCake.lean
+https://github.com/mathschaeffner/EllipticRegularityLean/blob/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002/PDEFoundation/FunctionalInequalities/PrekopaLeindler/LayerCake.lean
+Apache-2.0, see lean/licenses/LICENSE.elliptic.
+
+lean/CubeLocal/Brunn/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDim.lean
+https://github.com/mathschaeffner/EllipticRegularityLean/blob/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDim.lean
+Apache-2.0, see lean/licenses/LICENSE.elliptic.
+
+lean/CubeLocal/Brunn/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDimBounded.lean
+https://github.com/mathschaeffner/EllipticRegularityLean/blob/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDimBounded.lean
+Apache-2.0, see lean/licenses/LICENSE.elliptic.
+
+lean/CubeLocal/Brunn/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDimNormalized.lean
+https://github.com/mathschaeffner/EllipticRegularityLean/blob/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDimNormalized.lean
+Apache-2.0, see lean/licenses/LICENSE.elliptic.
+
+lean/CubeLocal/Brunn/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDimSets.lean
+https://github.com/mathschaeffner/EllipticRegularityLean/blob/1e29da02bcc6e3c2359a5b8e0559e76d02ec4002/PDEFoundation/FunctionalInequalities/PrekopaLeindler/OneDimSets.lean
+Apache-2.0, see lean/licenses/LICENSE.elliptic.
+
+lean/CubeLocal/Radial/PaperLib/Geometry/IsotropicConvex/BallBody.lean
+https://github.com/google-deepmind/formal-papers/blob/da9b15ab8c9721efc19d9b9763e6ece65ddc7db7/PaperLib/Geometry/IsotropicConvex/BallBody.lean
+Apache-2.0, see lean/licenses/LICENSE.paperlib.
+
+lean/CubeLocal/Radial/TauCeti/Analysis/Convex/LogConcave.lean
+https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/Analysis/Convex/LogConcave.lean
+Apache-2.0, see lean/licenses/LICENSE.tauceti.
+
+lean/CubeLocal/Radial/TauCeti/MeasureTheory/Constructions/HaarToSphere.lean
+https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/MeasureTheory/Constructions/HaarToSphere.lean
+Apache-2.0, see lean/licenses/LICENSE.tauceti.
+
+lean/CubeLocal/Radial/TauCeti/MeasureTheory/Integral/Dilation.lean
+https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/MeasureTheory/Integral/Dilation.lean
+Apache-2.0, see lean/licenses/LICENSE.tauceti.
+
+lean/CubeMarginal/External/Duality/DelBarrioLoubesBrenier.lean
+https://github.com/kajitetsuya/lean-empirical-process/blob/4e877e526d31a52bf60042dcdfa171d808966210/EmpiricalProcess/Literature/DelBarrioLoubesBrenier.lean
+Copyright 2026 Tetsuya Kaji. Apache-2.0, see lean/licenses/LICENSE.empiricalprocess.
+
+lean/CubeMarginal/External/Duality/DelBarrioLoubesBrenierConverse.lean
+https://github.com/kajitetsuya/lean-empirical-process/blob/4e877e526d31a52bf60042dcdfa171d808966210/EmpiricalProcess/Literature/DelBarrioLoubesBrenierConverse.lean
+Copyright 2026 Tetsuya Kaji. Apache-2.0, see lean/licenses/LICENSE.empiricalprocess.
+
+lean/CubeMarginal/External/Duality/DelBarrioLoubesGradientStability.lean
+https://github.com/kajitetsuya/lean-empirical-process/blob/4e877e526d31a52bf60042dcdfa171d808966210/EmpiricalProcess/Literature/DelBarrioLoubesGradientStability.lean
+Copyright 2026 Tetsuya Kaji. Apache-2.0, see lean/licenses/LICENSE.empiricalprocess.
+
+lean/CubeMarginal/External/Duality/DelBarrioLoubesGraphical.lean
+https://github.com/kajitetsuya/lean-empirical-process/blob/4e877e526d31a52bf60042dcdfa171d808966210/EmpiricalProcess/Literature/DelBarrioLoubesGraphical.lean
+Copyright 2026 Tetsuya Kaji. Apache-2.0, see lean/licenses/LICENSE.empiricalprocess.
+
+lean/CubeMarginal/External/Duality/DelBarrioLoubesHilbertDuality.lean
+https://github.com/kajitetsuya/lean-empirical-process/blob/4e877e526d31a52bf60042dcdfa171d808966210/EmpiricalProcess/Literature/DelBarrioLoubesHilbertDuality.lean
+Copyright 2026 Tetsuya Kaji. Apache-2.0, see lean/licenses/LICENSE.empiricalprocess.
+
+lean/CubeMarginal/External/Duality/DelBarrioLoubesPlanStability.lean
+https://github.com/kajitetsuya/lean-empirical-process/blob/4e877e526d31a52bf60042dcdfa171d808966210/EmpiricalProcess/Literature/DelBarrioLoubesPlanStability.lean
+Copyright 2026 Tetsuya Kaji. Apache-2.0, see lean/licenses/LICENSE.empiricalprocess.
+
+lean/CubeMarginal/External/Duality/DelBarrioLoubesPotential.lean
+https://github.com/kajitetsuya/lean-empirical-process/blob/4e877e526d31a52bf60042dcdfa171d808966210/EmpiricalProcess/Literature/DelBarrioLoubesPotential.lean
+Copyright 2026 Tetsuya Kaji. Apache-2.0, see lean/licenses/LICENSE.empiricalprocess.
+
+lean/CubeMarginal/External/Duality/DelBarrioLoubesRockafellar.lean
+https://github.com/kajitetsuya/lean-empirical-process/blob/4e877e526d31a52bf60042dcdfa171d808966210/EmpiricalProcess/Literature/DelBarrioLoubesRockafellar.lean
+Copyright 2026 Tetsuya Kaji. Apache-2.0, see lean/licenses/LICENSE.empiricalprocess.
+
+lean/CubeMarginal/External/Duality/DelBarrioLoubesSubdifferential.lean
+https://github.com/kajitetsuya/lean-empirical-process/blob/4e877e526d31a52bf60042dcdfa171d808966210/EmpiricalProcess/Literature/DelBarrioLoubesSubdifferential.lean
+Copyright 2026 Tetsuya Kaji. Apache-2.0, see lean/licenses/LICENSE.empiricalprocess.
+
+lean/LogConcaveEntropy278/Port/PaperLib/InformationTheory/Entropy/Differential.lean
+https://github.com/google-deepmind/formal-papers/tree/da9b15ab8c9721efc19d9b9763e6ece65ddc7db7
+Apache-2.0, see lean/licenses/LICENSE.paperlib.
+
+lean/LogConcaveEntropy278/Port/PaperLib/InformationTheory/KullbackLeibler/MultivariateGaussian.lean
+https://github.com/google-deepmind/formal-papers/tree/da9b15ab8c9721efc19d9b9763e6ece65ddc7db7
+Apache-2.0, see lean/licenses/LICENSE.paperlib.
+
+lean/LogConcaveEntropy278/Port/Papers/arxiv_2605_04246/Measures.lean
+https://github.com/google-deepmind/formal-papers-2026/tree/f9d1bd914e884d4f49573abc7aa3f2ba82fec413/arxiv/2605.04246
+Apache-2.0, see lean/licenses/LICENSE.paperlib.
+
+lean/LogConcaveEntropy278/Port/Papers/arxiv_2605_04246/Setup.lean
+https://github.com/google-deepmind/formal-papers-2026/tree/f9d1bd914e884d4f49573abc7aa3f2ba82fec413/arxiv/2605.04246
+Apache-2.0, see lean/licenses/LICENSE.paperlib.
+
+lean/LogConcaveEntropy278/Port/TauCeti/Algebra/Order/Field/Basic.lean
+https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8
+Apache-2.0, see lean/licenses/LICENSE.tauceti.
+
+lean/LogConcaveEntropy278/Port/TauCeti/Analysis/Convex/Measure.lean
+https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8
+Apache-2.0, see lean/licenses/LICENSE.tauceti.
+
+lean/LogConcaveEntropy278/Port/TauCeti/Analysis/Convex/Recession/Constant.lean
+https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8
+Apache-2.0, see lean/licenses/LICENSE.tauceti.
+
+lean/LogConcaveEntropy278/Port/TauCeti/Analysis/Matrix/EuclideanLin.lean
+https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8
+Apache-2.0, see lean/licenses/LICENSE.tauceti.
+
+lean/LogConcaveEntropy278/Port/TauCeti/Analysis/Matrix/Sqrt.lean
+https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8
+Apache-2.0, see lean/licenses/LICENSE.tauceti.
+
+lean/LogConcaveEntropy278/Port/TauCeti/Analysis/Normed/Module/Ball.lean
+https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8
+Apache-2.0, see lean/licenses/LICENSE.tauceti.
+
+lean/LogConcaveEntropy278/Port/TauCeti/Analysis/Normed/Module/Convex.lean
+https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8
+Apache-2.0, see lean/licenses/LICENSE.tauceti.
+
+lean/LogConcaveEntropy278/Port/TauCeti/Analysis/SpecialFunctions/Pow/Real.lean
+https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8
+Apache-2.0, see lean/licenses/LICENSE.tauceti.
+
+lean/LogConcaveEntropy278/Port/TauCeti/Data/EReal/Operations.lean
+https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8
+Apache-2.0, see lean/licenses/LICENSE.tauceti.
+
+lean/LogConcaveEntropy278/Port/TauCeti/MeasureTheory/Function/Holder.lean
+https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8
+Apache-2.0, see lean/licenses/LICENSE.tauceti.
+
+lean/LogConcaveEntropy278/Port/TauCeti/MeasureTheory/Function/L2Space.lean
+https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8
+Apache-2.0, see lean/licenses/LICENSE.tauceti.
+
+lean/LogConcaveEntropy278/Port/TauCeti/MeasureTheory/Integral/Pi.lean
+https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8
+Apache-2.0, see lean/licenses/LICENSE.tauceti.
+
+lean/LogConcaveEntropy278/Port/TauCeti/MeasureTheory/Measure/Haar/NormedSpace.lean
+https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8
+Apache-2.0, see lean/licenses/LICENSE.tauceti.
+
+lean/LogConcaveEntropy278/Port/TauCeti/MeasureTheory/Measure/PiWithDensity.lean
+https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8
+Apache-2.0, see lean/licenses/LICENSE.tauceti.
+
+lean/LogConcaveEntropy278/Port/TauCeti/MeasureTheory/Measure/Tilted.lean
+https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8
+Apache-2.0, see lean/licenses/LICENSE.tauceti.
+
+lean/LogConcaveEntropy278/Port/TauCeti/MeasureTheory/Measure/WithDensity.lean
+https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8
+Apache-2.0, see lean/licenses/LICENSE.tauceti.
+
+lean/LogConcaveEntropy278/Port/TauCeti/MeasureTheory/OptimalTransport/Wasserstein/InternalEnergy/Basic.lean
+https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8
+Apache-2.0, see lean/licenses/LICENSE.tauceti.
+
+lean/LogConcaveEntropy278/Port/TauCeti/MeasureTheory/OptimalTransport/Wasserstein/PotentialEnergy.lean
+https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8
+Apache-2.0, see lean/licenses/LICENSE.tauceti.
+
+lean/LogConcaveEntropy278/Port/TauCeti/Probability/Distributions/Gaussian/Basic.lean
+https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8
+Apache-2.0, see lean/licenses/LICENSE.tauceti.
+
+lean/LogConcaveEntropy278/Port/TauCeti/Probability/Distributions/Gaussian/Density.lean
+https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8
+Apache-2.0, see lean/licenses/LICENSE.tauceti.
+
+lean/LogConcaveEntropy278/Port/TauCeti/Probability/Distributions/Gaussian/Multivariate.lean
+https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8
+Apache-2.0, see lean/licenses/LICENSE.tauceti.
+
+lean/LogConcaveEntropy278/Port/TauCeti/Probability/Distributions/Gaussian/Pi.lean
+https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8
+Apache-2.0, see lean/licenses/LICENSE.tauceti.
+
+lean/LogConcaveEntropy278/Port/TauCeti/Probability/Moments/Covariance/Basic.lean
+https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8
+Apache-2.0, see lean/licenses/LICENSE.tauceti.
+
+The files Measures.lean and Setup.lean in lean/LogConcaveEntropy278/Port/Papers/arxiv_2605_04246/ formalize statements of Haruto Nakashima, Siddhartha Ganguly and Kenji Kashima, "Globally Solving Unbalanced Optimal Transport and Density Control for Gaussian Distributions", https://arxiv.org/abs/2605.04246, copyright 2026 the authors, licensed under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. The upstream formalization translated the work into Lean. The selection was shortened here and one proof step simplified. No endorsement is implied.
+
+lean/LeanPool/KLS/
+https://github.com/LeanPool/lean-pool/tree/4b8c2a631dcc7dee03f1b22081078e05930e66a3/LeanPool/KLS
+Copyright the Lean Pool contributors and the kls-lean contributors, https://github.com/human-ai-mathematics/kls-lean. The file headers also name as copyright holders Christian Garry (LevyStochCalc), the BrownianMotion contributors, Rémy Degenne, Kexing Ying, Etienne Marion, Thomas Zhu and Rohit Manokaran (BrownianMotion), and OpenAI (OAI/Analysis/KLS/Model.lean, adapted from https://github.com/openai/math). The project formalizes the dimension-free Poincaré bound of Bizeul, Klartag and Lehec, https://arxiv.org/abs/2610.05474. The folder contains the 673 files that the bound needs. Files changed for Lean 4.37.1 carry a modification notice.
+Apache-2.0, see lean/licenses/LICENSE.leanpool.
+
+lean/TauCeti/
+https://github.com/TauCetiProject/TauCeti/tree/aa3cfad1274c06cff25f2b58848498b3c3f68d0f/TauCeti
+Copyright (c) 2026 The Tau Ceti contributors, and Kitware, Inc. for Analysis/SpecialFunctions/Sqrt.lean and one theorem in Analysis/SpecialFunctions/Pow/Real.lean. The folder contains the 33 files that lean/LeanPool/KLS needs. Files changed for Lean 4.37.1 carry a modification notice.
+Apache-2.0, see lean/licenses/LICENSE.tauceti.

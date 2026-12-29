@@ -14,18 +14,28 @@ The entropy form of the sharp slicing conjecture for symmetric convex bodies sta
 
 - `paper/nearly_uniform_cube_marginal_v1.pdf`: the paper (v1, 26 pages).
 - `paper/nearly_uniform_cube_marginal_v1.tex`: its LaTeX source.
+- `lean/`: Lean 4.37.1 formalization of all 7 compared main results (Theorems 1.1, 1.2, 1.3, 8.1, 9.1 and the two Abstract bounds) with no custom axioms and no external hypotheses.
 - `SHA256SUMS`: checksums of the files.
+
+## Lean 4 verification
+
+Lean 4 and `nanoda` checked all 7 compared main results of version 1 of the paper unconditionally using only Lean's three standard axioms (no custom axioms and no external hypotheses), and Comparator matched all 7 proved declarations to their stated Lean declarations in `RegistryChallenge.lean`. See [lean/WHAT_TO_READ.md](lean/WHAT_TO_READ.md) and [lean/CLAIM_MAP.tsv](lean/CLAIM_MAP.tsv) for the full declaration map and notes on additional library results.
+
+- Lean 4 source: https://github.com/david44hello/paper_nearly_uniform_cube_marginal/tree/main/lean (checked with `lake comparator` and `nanoda`).
+- Local verification (from `lean/`): `./scripts/check.sh`.
 
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The new Lean formalization and documentation (`lean/`, `README.md`): Copyright (C) Dave Goel 2026–now. All rights reserved. Third-party files under `lean/` retain their original licenses; see [LICENSE](LICENSE), [NOTICE](NOTICE), and `lean/licenses/`.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-27 05:00:21 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981793** (`2026-12-27 05:11:33 UTC`)
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_nearly_uniform_cube_marginal/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_nearly_uniform_cube_marginal/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-27 05:00:21 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981793** (`2026-12-27 05:11:33 UTC`)
+- **`lean_v1`** — [`timestamps/lean_v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_nearly_uniform_cube_marginal/blob/main/timestamps/lean_v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/lean_v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_nearly_uniform_cube_marginal/blob/main/timestamps/lean_v1/SHA256SUMS.txt) (1,093 files in `lean/`) | RFC 3161 (DigiCert): `2026-12-29 17:29:05 UTC` (verified) | Bitcoin (OpenTimestamps): submitted (confirmation pending)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 

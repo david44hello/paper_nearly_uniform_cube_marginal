@@ -1,0 +1,19 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "CubeMarginal.log_concave_pairs",
+    "CubeMarginal.convex_bodies",
+    "CubeMarginal.planar_and_ellipsoid_sections",
+    "CubeMarginal.ellipsoid_sections",
+    "CubeMarginal.bounded_sections",
+    "CubeMarginal.loss_by_base_gap",
+    "CubeMarginal.planar_sharpness"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
